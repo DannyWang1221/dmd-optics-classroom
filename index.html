@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DMD 光路組裝教室</title><link rel="stylesheet" href="classroom.css"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">◈</span> 光學實驗室 <i>/</i> <span>組裝教室</span></div><span style="display:flex;gap:18px"><a href="首拍架設手冊.html">首拍架設手冊</a><a href="bench-walkthrough.html">架設步驟</a></span></header>
+<main><div class="mast"><div><h1>DMD 光路組裝教室</h1><p>加裝一件器材，跟著光走到下一個觀察面。</p></div><nav class="mast-links" aria-label="架設教學與觀察工具"><span id="walk-entry"><a class="photo" href="#walk-1">開始七步 3D 架設導覽 →</a></span><a class="photo" href="#horizontal-layout">水平擺位俯視圖</a><a class="photo" lang="en" href="bench-walkthrough.html#english">English walkthrough</a><a class="photo" href="#direct-card">直照白卡站位</a><a class="photo" href="#projection-lab">比較投影光路與光闌</a><a class="photo" href="#inspection">查白卡與光斑</a></nav></div>
+<div class="course-bar"><label for="lesson-menu">課程</label><select id="lesson-menu"></select><div id="route-picker" role="group" aria-label="組裝路線"><button data-route="bench">先架台｜中央 4×4 首拍</button><button data-route="research">研究配置｜C6＋K3_N2</button></div></div>
+<p id="route-description"></p>
+<section id="horizontal-layout" aria-labelledby="horizontal-title" tabindex="-1" hidden>
+  <div class="layout-head">
+    <h2 id="horizontal-title">水平擺位｜桌面俯視</h2>
+    <span class="mast-links">
+      <a class="photo" href="水平擺位_A4_1比1定位紙.pdf">A4 1:1 列印定位紙（PDF）</a>
+      <a class="photo" href="#walk-2">回 3D 看滑卡 →</a>
+    </span>
+  </div>
+  <p>把投影鏡當作圖的右方。圖上的點是各中心垂直投到桌面的記號。實物的 LED 出口、白卡十字和晶片中心都設在同一高度 H。</p>
+  <div class="layout-diagrams">
+    <figure>
+      <svg viewBox="0 0 560 282" role="img" aria-labelledby="layout-map-title layout-map-desc">
+        <title id="layout-map-title">照明軸和三個白卡站位</title>
+        <desc id="layout-map-desc">DMD 中心在左下，晶片法線朝右。LED 出口在右上，與晶片法線夾 24 度。綠色照明線從 LED 出口朝左下穿過 30、70、110 mm 站，110 mm 站與 DMD 中心重合。</desc>
+        <defs>
+          <marker id="layout-light-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M1 1L9 5L1 9Z" fill="#18705a"/>
+          </marker>
+          <marker id="layout-axis-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M1 1L9 5L1 9Z" fill="#265c89"/>
+          </marker>
+        </defs>
+        <path class="layout-axis" d="M88 222H520" marker-end="url(#layout-axis-arrow)"/>
+        <path class="layout-light" d="M439.715 65.406L88 222"/>
+        <path class="layout-light" d="M307 124.5L260 145.4" marker-end="url(#layout-light-arrow)"/>
+        <path class="layout-arc" d="M173 222A85 85 0 0 0 165.651 187.427"/>
+        <text x="187" y="207" class="layout-angle">24°</text>
+        <path class="layout-component" d="M88 197V241"/>
+        <g class="layout-station" data-mm="110" transform="translate(88 222)"><circle r="6"/><text x="0" y="-45" text-anchor="middle">110 mm</text></g>
+        <g class="layout-station" data-mm="70" transform="translate(215.896 165.057)"><circle r="6"/><text x="-10" y="-21" text-anchor="middle">70 mm</text></g>
+        <g class="layout-station" data-mm="30" transform="translate(343.793 108.114)"><circle r="6"/><text x="-11" y="-21" text-anchor="middle">30 mm</text></g>
+        <g class="layout-source" data-mm="0" transform="translate(439.715 65.406)">
+          <rect x="0" y="-10" width="44" height="20" rx="3" transform="rotate(-24)"/>
+          <circle r="5"/>
+          <text x="0" y="-31" text-anchor="middle">LED 出口 · 0 mm</text>
+        </g>
+        <text x="32" y="265">DMD 中心</text>
+        <text x="278" y="252" class="layout-axis-text">晶片法線 · 往投影鏡</text>
+        <text x="278" y="188" class="layout-light-text">白卡往 DMD 滑</text>
+      </svg>
+      <figcaption>藍線是晶片法線。綠線是照明軸，也是底座的滑線。沿綠線由 LED 出口起量。</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 306 282" role="img" aria-labelledby="layout-turn-title layout-turn-desc">
+        <title id="layout-turn-title">在 110 mm 站原地把白卡轉到晶片面</title>
+        <desc id="layout-turn-desc">LED 在右上時，白卡由右下傾斜的正對光束姿態，以卡心為軸順時針轉 24 度。轉完的卡面線在圖中上下直立，與晶片面平行。</desc>
+        <defs>
+          <marker id="layout-turn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+            <path d="M1 1L9 5L1 9Z" fill="#864813"/>
+          </marker>
+        </defs>
+        <path class="layout-light" d="M274 71.23L142 130"/>
+        <path class="layout-axis" d="M142 130H278"/>
+        <path class="layout-card-start" d="M142 58V202" transform="rotate(-24 142 130)"/>
+        <path class="layout-component" d="M142 58V202"/>
+        <path class="layout-arc" d="M178.61 212.22A90 90 0 0 1 142 220" marker-end="url(#layout-turn-arrow)"/>
+        <g class="layout-station"><circle cx="142" cy="130" r="6"/></g>
+        <text x="19" y="43">轉前：正對光束</text>
+        <text x="274" y="55" text-anchor="end" class="layout-light-text">LED 側</text>
+        <text x="126" y="155" text-anchor="end">卡心固定</text>
+        <text x="190" y="204" class="layout-angle">24°</text>
+        <text x="153" y="262" text-anchor="middle">轉後：卡面平行晶片面</text>
+      </svg>
+      <figcaption>虛線是轉前，實線是轉後。圖示 LED 在上側時，從桌面上方看是順時針轉。</figcaption>
+    </figure>
+  </div>
+  <ol class="layout-instructions">
+    <li><strong>先貼投影基準線。</strong> 把 DMD 微鏡陣列中心往下投到桌面，貼十字。從十字往投影鏡貼藍線，讓藍線垂直晶片面。用封裝 A1 對照 TI 照明圖確認入射側。若你的板子需要 LED 在藍線另一側，就把綠線與各站上下鏡射，最後改逆時針轉卡。</li>
+    <li><strong>從 DMD 十字量 24°，找 LED 出口。</strong> 量角器中心對十字，0° 邊沿藍線朝投影鏡。在指定側畫 24° 綠線，沿線由 DMD 十字量 110 mm 定出口。也可沿藍線往投影鏡量 100.5 mm，再垂直藍線往 LED 側量 44.7 mm。</li>
+    <li><strong>固定 LED，再由出口起量三站。</strong> 以出口的桌面記號為 0，沿綠線往 DMD 標 30、70、110 mm。白卡正對光束，底座的對位記號設在白卡十字的垂直下方。推底座時讓這個記號對上各站，保持卡面方向和卡心高度。</li>
+    <li><strong>留住 110 mm 的卡心，再原地轉 24°。</strong> 先留空 DMD。以卡心桌面記號為轉動中心，轉到卡面垂直藍線。若底座的轉軸偏離卡心，轉完微移底座，把卡心記號推回 110 mm 十字。用這站查預定晶片面四角，再撤卡換 DMD。</li>
+  </ol>
+</section>
+<div class="workspace" id="projection-lab"><section class="viewer" id="illumination-lab" aria-label="立體光學台"><div id="assembly-controls" class="bar" aria-label="逐件組裝"><label>組裝進度 <select id="assembly-step"></select></label><button id="assembly-prev" hidden>上一件</button><button id="assembly-next" hidden>加裝下一件</button><button id="assembly-start">從光源開始</button><button id="assembly-overview" hidden>看完整光路</button><output id="assembly-stage" class="sr-only" aria-live="polite"></output></div>
+<div class="viewhead"><b id="sceneTitle">光學台全景</b><div id="views" aria-label="視角"><button data-view="iso">立體</button><button data-view="top">俯視</button><button data-view="side">側視</button><button data-view="chip">晶片正面</button><button data-view="orders" hidden>繞射級次</button></div></div>
+<div id="stage" tabindex="0" aria-label="立體模型，拖曳旋轉，滾輪縮放，方向鍵旋轉，加減鍵縮放"><div id="tags"></div><div id="error" hidden>此瀏覽器無法啟用 3D。可在 Edge 或 Chrome 開啟硬體加速，或先看<a href="#horizontal-layout">水平擺位俯視圖</a>。</div><div id="compass">Y ↑</div><div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="縮小">−</button><button id="reset" aria-label="重設視角">⟲</button></div></div>
+<div class="bar"><button id="motion">暫停光線</button><label><input type="checkbox" id="labels" checked> 元件標籤</label><label><input type="checkbox" id="dims"> 量尺</label><small>拖曳旋轉 · 滾輪縮放</small></div>
+<div class="instruments" id="instruments"></div><div id="hint"></div>
+<p class="diffraction-view-link" id="diffraction-view-link" hidden><a href="#dmd-diffraction">圖解：一片微鏡、整片 DMD、雷射與 LED 的級斑 →</a></p>
+<div id="manual-spot-home" hidden>
+  <section id="manual-spot" aria-labelledby="manual-spot-title">
+    <h3 id="manual-spot-title">先用白卡和尺量三站</h3>
+    <p id="manual-spot-plane"></p>
+    <p>固定 LED、電流和 ACL。用同一張正對光束的卡，把卡心十字沿照明線滑動。用同樣看得清楚的亮斑邊緣，量左到右的全寬 W、下到上的全高 H。光斑近似對稱時，用兩方向邊緣的中點估斑心，再量它離十字多遠。右、上填正值，左、下填負值。</p>
+    <div class="manual-table-wrap">
+      <table class="manual-table">
+        <caption>白卡手量值（mm）</caption>
+        <thead><tr><th scope="col">出口後</th><th scope="col">橫寬 W</th><th scope="col">直高 H</th><th scope="col">左右偏</th><th scope="col">上下偏</th></tr></thead>
+        <tbody id="manual-spot-rows"></tbody>
+      </table>
+    </div>
+    <details open>
+      <summary>填重放差，讓教室幫你判讀</summary>
+      <p>每站把卡移開再放回，共讀三次。對各欄看同一站最大減最小。斑心、寬高各填三站之中最大的重放差。若差小於尺能分辨的最小差，就填尺能分辨的差。</p>
+      <div class="manual-limits">
+        <label>斑心可分辨差（mm）<input id="manual-centre-limit" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>寬高可分辨差（mm）<input id="manual-width-limit" type="number" min="0" step="any" inputmode="decimal"></label>
+      </div>
+    </details>
+    <label class="manual-clipping"><input id="manual-clipping" type="checkbox"> 任一站有明顯平邊、遮影或分離亮斑</label>
+    <p id="manual-spot-verdict" role="status"></p>
+    <p id="manual-spot-save" class="measure-note"></p>
+    <details>
+      <summary>什麼時候要拍照或用功率計？</summary>
+      <dl>
+        <dt>白卡＋尺</dt><dd>先看對心、明顯擴縮和遮影。這裡填目視尺寸。</dd>
+        <dt>拍白卡或用光束分析儀</dt><dd>邊界模糊、肉眼分不出變化，或要留下可比較的 W50／H50、W10／H10 時再用。拍照時固定曝光和增益，同一站拍亮圖與關 LED 背景。<a href="#card-photo">開啟直照白卡照片量測</a></dd>
+        <dt>光功率計</dt><dd>想知道這一段有幾 mW，或想比較全 ON 有多少光通過投影入口，才需要。探頭要接住指定開口通過的光，扣背景並按儀器設定波長。同一開口、位置和 LED 電流下比較。</dd>
+      </dl>
+    </details>
+    <details>
+      <summary>怎麼決定要不要加 L1、L2？</summary>
+      <ol>
+        <li><strong>先驗 ACL 直照。</strong> 先對心、排除截光，再試 ACL 鏡距。三站斑寬接近，表示這段看不出擴縮。若量測距離很短，或斑形不是單一亮區，這個判讀更有限。</li>
+        <li><strong>用下游結果判斷。</strong> 在晶片姿態卡查圖樣區四角。在同一投影入口比全 ON／OFF，再看已對焦的霧面靶中央與四角條紋。三項都可用，先沿用 ACL。只有 ON 亮斑偏掉、OFF 漏光或線緣糊，先回查各段對準、反光或焦點。</li>
+        <li><strong>有明確問題才試雙鏡。</strong> 已對心並重測，仍因束徑不足而缺角，或已確認照明角度展寬使 ON 光被投影開口裁掉，且晶片和沿途口徑有擴束空間，才值得試。用同一 LED 電流、開口、圖樣、曝光和靶位比較直照與雙鏡，重測確認改善再留。</li>
+      </ol>
+      <p>試雙鏡時依序查 <strong>ACL 到 L1</strong> 的入射基線、<strong>L1 後</strong>的束腰、<strong>L2 後</strong>的輸出，再回到上述三項檢查。教室的擴束例用兩正鏡，實物焦距、間距及效果由台上確認。</p>
+    </details>
+  </section>
+</div>
+<div id="coverage-home" hidden>
+  <section id="card-coverage" aria-labelledby="coverage-title">
+    <h3 id="coverage-title">倒算光斑｜能不能照到四角？</h3>
+    <p>在出口後 110 mm，用正對光束的白卡量同一圈可用亮區。右、上偏為正。輸入長寬與偏移後，切換兩個平面比較。</p>
+    <div class="coverage-fields">
+      <label>W 橫寬（mm）<input id="coverage-w" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>H 直高（mm）<input id="coverage-h" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>斑心左右（mm）<input id="coverage-x" type="number" step="any"></label>
+      <label>斑心上下（mm）<input id="coverage-y" type="number" step="any"></label>
+    </div>
+    <p><button type="button" id="coverage-import">帶入正對卡 110 mm 手量值</button></p>
+    <p class="measure-note" id="coverage-import-note" role="status"></p>
+    <div class="coverage-fields">
+      <label>樣品的球陣範圍<select id="coverage-count"><option value="4">中央 4×4</option><option value="7">中央 7×7</option><option value="13">全陣列 13×13</option></select></label>
+      <label>在晶片平面看方框<select id="coverage-roll"><option value="0">方框邊水平／直立</option><option value="45">方框轉 45°</option></select></label>
+    </div>
+    <div class="coverage-pose" role="group" aria-label="白卡姿態">
+      <button type="button" id="coverage-normal">轉前｜正對光束</button>
+      <button type="button" id="coverage-turned">轉後｜平行晶片面</button>
+    </div>
+    <figure class="coverage-figure">
+      <canvas id="coverage-image" width="480" height="275" role="img"></canvas>
+      <figcaption id="coverage-caption"></figcaption>
+    </figure>
+    <p class="measure-note">各角餘裕以晶片面計，正值為包住，負值為超出光斑。</p>
+    <div id="coverage-corners" class="coverage-corners" aria-label="各角在晶片面的餘裕"></div>
+    <p id="coverage-result" role="status"></p>
+    <table class="coverage-table">
+      <caption>倒算轉前圓斑直徑（mm）</caption>
+      <thead><tr><th scope="col">球陣</th><th scope="col">晶片方框邊長</th><th scope="col">方框邊水平</th><th scope="col">對任意轉角</th></tr></thead>
+      <tbody id="coverage-table-rows"></tbody>
+    </table>
+    <p class="measure-note">以上直徑為 1×、球距 0.50 mm、球徑 0.30 mm、理想圓斑置中時的幾何下限。實台另留對心和亮度餘裕。</p>
+    <details>
+      <summary>換算式和各角餘裕怎麼算？</summary>
+      <p><strong>正對卡 → 晶片面：</strong>橫寬與左右斑心偏移除以 cos 24°（約乘 1.095），直高和上下偏移保持原值。</p>
+      <p><strong>晶片面 → 正對卡：</strong>球陣的方框邊長 L＝(排數 − 1)×0.50＋0.30 mm。將各角的左右座標乘 cos 24°，上下座標保持原值。角到中心最遠的距離乘 2，就是置中圓斑所需直徑。方框邊水平時，公式是 L×√(1＋cos²24°)；任意轉角可用 L×√2。</p>
+      <p><strong>個別角的餘裕：</strong>用 W、H 把你選的亮邊近似為橫直軸對齊的橢圓。沿斑心到各角的方向量邊界。亮斑旋歪、被截平、有暗洞或亮度不均時，用轉過 24° 的白卡直接查角落。</p>
+    </details>
+  </section>
+</div>
+<section id="direct-card-guide" hidden aria-labelledby="direct-card-title">
+  <h3 id="direct-card-title">第一階段｜固定光源，移白卡量照明</h3>
+  <p>先讓 DMD 的位置空出來。固定同高的 LED、ACL 與電流。把白卡插在鐵塊底座上，卡面直立、十字卡心設在晶片中心高度。沿桌上的照明軸標線推移，從黑筒出光端量 30、70、110 mm，前三站卡面正對光束。第四站在 110 mm 保持卡心和高度，轉底座 24° 讓卡面與晶片面平行。圓束的斜照足跡會在水平方向拉寬約 9.5%。</p>
+  <details open><summary>眼前只有一團藍光，怎麼量？</summary>
+    <ol>
+      <li>藍是光的顏色。同一個藍斑可以中央亮、外圍漸暗，也可能有平頂、偏心或截邊。用眼睛先找中心和陰影，定量時看照片的像素讀值。</li>
+      <li>在霧面卡上標橫、直兩軸，把毫米尺放在同一面、光斑外。從側面看卡的反射。用相機固定曝光、增益，拍未飽和的線性灰階原始影像；彩色相機可取同一未飽和的線性通道。關掉 LED，在相同設定與環境光下再拍一張背景。轉卡後要重新核卡面比例，讓相機正對卡，或用四個同面標記校正透視。</li>
+      <li>亮圖逐點扣掉背景。在扣背景圖上找主亮斑的峰值位置，過這個位置橫畫一條線。曲線的最高讀值就是這條線的峰值。若峰值為 100，從峰頂往左右找降到 50 的兩點；兩點相距的 mm 就是 W50。再用 10 找 W10。沿卡上直線重做，得到 H50、H10。每條線用自己的峰值。</li>
+    </ol>
+    <p>W 是橫向全寬，H 是縱向全高。50、10 是峰值的百分比。「核心寬」用半高全寬 W50 描述，W10 連較淡的外圍也計入。前課 W(z) 的幾何包絡用來估卡面大小。圖上的彩色端點只供練習讀線。</p>
+    <details><summary>用 Fiji／ImageJ 讀出 mm</summary><p>開啟同站的亮圖與關燈背景。用 Process → Image Calculator 做亮圖減背景，選 32-bit 結果。在結果圖沿同面尺畫已知長度，用 Analyze → Set Scale 設成 mm。再穿過峰頂畫水平或垂直直線，用 Analyze → Plot Profile 讀取距離和灰階。門檻介於兩個取樣點時，可用相鄰兩點線性估交點。<a href="https://imagej.net/ij/docs/menus/analyze.html">ImageJ 量尺與剖面</a> · <a href="https://imagej.net/ij/docs/menus/process.html">影像相減</a></p></details>
+  </details>
+  <section id="card-photo" aria-labelledby="photo-title">
+    <h4 id="photo-title">從本站照片量光斑</h4>
+    <label>白卡站位 <select id="photo-station" aria-label="照片量測站位"></select></label>
+    <p id="photo-store" role="status"></p>
+    <fieldset id="photo-controls"><legend>亮圖與關燈背景</legend>
+      <div class="photo-cols"><label>LED 開 · 亮圖<input id="photo-light" type="file" accept=".png,.tif,.tiff,.jpg,.jpeg,image/jpeg"><small id="photo-light-name"></small></label>
+      <label>LED 關 · 同曝光背景<input id="photo-dark" type="file" accept=".png,.tif,.tiff,.jpg,.jpeg,image/jpeg"><small id="photo-dark-name"></small></label></div>
+      <p>請固定相機、尺與卡。定量支援線性單通道 8／16 位元 PNG、單頁未壓縮灰階 TIFF。JPEG 或帶色調的照片可預覽；定量請從相機重新匯出原始灰階。</p>
+      <label><input id="photo-linear" type="checkbox">我已確認同視野、同曝光、同增益，且兩張皆為線性灰階</label>
+      <div class="photo-tools"><label id="photo-code-label" hidden>16 位容器 <select id="photo-encoding"><option value="">選有效碼值</option><option value="16">完整 16 位</option><option value="12r">Mono12 低位對齊</option><option value="12l">Mono12 高位對齊</option></select></label>
+      <label>飽和保護 <input id="photo-guard" type="number" min="0" step="1" value="0"> DN</label></div>
+    </fieldset>
+    <fieldset id="photo-work"><legend>在卡面定位</legend>
+      <div class="photo-tools"><label>顯示 <select id="photo-layer"><option value="light">亮圖</option><option value="dark">背景</option><option value="signal">亮圖減背景</option></select></label>
+      <label>卡面校正 <select id="photo-mode"><option value="ruler">正對卡面 · 兩點尺標</option><option value="quad">斜拍卡面 · 矩形四角</option></select></label></div>
+      <div class="photo-tools"><label><span id="photo-length-label">尺標間距</span> <input id="photo-length" type="number" min="0" step="any" inputmode="decimal"> mm</label>
+      <label id="photo-height-label" hidden>矩形高 <input id="photo-height" type="number" min="0" step="any" inputmode="decimal"> mm</label></div>
+      <div class="photo-tools" id="photo-pick"><button type="button" data-pick="marks">點尺標</button><button type="button" data-pick="roi">框主光斑</button><button type="button" data-pick="noise">框斑外背景</button><button type="button" data-pick="center">移剖線中心</button></div>
+      <p id="photo-help" role="status"></p>
+      <div id="photo-viewport" tabindex="0" aria-label="卡面照片，可捲動放大圖"><canvas id="photo-image" width="640" height="180" aria-label="本站照片、尺標、選區與交點"></canvas></div>
+      <div class="photo-tools"><label>看圖倍率 <select id="photo-zoom"><option value="1">適合寬度</option><option value="2">2 倍</option><option value="4">4 倍</option><option value="8">8 倍</option></select></label>
+      <label>W 軸順時針 <input id="photo-angle" type="number" step="any" value="0"> °</label><button type="button" id="photo-auto">剖線回到峰頂</button></div>
+    </fieldset>
+    <p id="photo-status" role="status"></p>
+    <div id="photo-readout" hidden>
+      <p>金色圓點標出 50%，青色方點標出 10%。每條曲線取穿過斑心的三條相鄰線平均，位置 0 mm 在剖線中心。</p>
+      <div class="photo-cols"><figure><figcaption>橫剖線 W</figcaption><canvas id="photo-W" width="420" height="178"></canvas></figure>
+      <figure><figcaption>直剖線 H</figcaption><canvas id="photo-H" width="420" height="178"></canvas></figure></div>
+      <div id="photo-results"></div>
+      <details><summary>照片上有陰影或刻線擋住交點？</summary><p>對照原圖，勾選受遮擋的欄位。本站會將該欄標為不可辨。</p><div id="photo-blocked" class="photo-tools"></div></details>
+      <button type="button" id="photo-apply">確認並填回本站</button>
+    </div>
+    <p id="photo-applied" role="status"></p>
+  </section>
+  <table class="measure-table"><caption>四站白卡實測紀錄（mm） · 可手填或由照片回填</caption><thead><tr><th scope="col">站位<br>包絡估值</th><th scope="col">W50</th><th scope="col">H50</th><th scope="col">W10</th><th scope="col">H10</th></tr></thead><tbody id="direct-card-stations"></tbody></table>
+  <p class="measure-note">三個正對站沿用同一橫、直標記。晶片姿態另列一筆。峰頂飽和先降曝光重拍比較組；10% 淹沒在背景、光斑分裂或交點超出畫面時，該欄留空並在備註寫原因。</p>
+  <label class="record-note">斑形與量測備註<input id="card-record-note" type="text" placeholder="例如：70 mm 站右邊被截平，H10 不可辨"></label>
+  <div class="record-grid" id="card-quality-fields"></div>
+  <fieldset id="card-corners"><legend>晶片姿態白卡上的圖樣區四角</legend><p>在預定晶片面標出中央 4×4 球的投影區（1× 時約 1.80 × 1.80 mm）。圖中較大的 4 × 4 mm 白框是對位餘裕。記下圖樣區各角的照明。</p><div class="record-grid" id="corner-fields"></div></fieldset>
+  <h3>第二階段｜裝回 DMD，查 ON 光進鏡</h3>
+  <p>取走白卡後裝回 DMD。先顯示全 ON，把卡放在投影鏡預定入口，對照亮區與開口。再切全 OFF，保持卡位、LED 電流和曝光，看同一入口是否變暗。兩態的微鏡都會反射，OFF 把主反射轉向別處。拍背景要關 LED；測 OFF 則讓 LED 照常亮著，並由控制器顯示全黑圖樣。入口確認後抽卡，投十字對焦，再投粗條紋到霧面靶看中央與四角。</p>
+  <div class="record-grid" id="path-fields"></div>
+  <label class="record-review"><input id="card-rechecked" type="checkbox">已複查斑心、鏡框截光、ACL 鏡距及 DMD 入射對角，並重測</label>
+  <section class="measure-result" aria-labelledby="measure-result-title"><h4 id="measure-result-title">依目前紀錄判讀</h4><p id="card-trend"></p><p id="card-verdict" aria-live="polite"></p></section>
+  <p id="card-save-status" class="measure-note"></p>
+  <details><summary>幾何包絡的估算條件</summary><p>M450LP2 配 ACL2520U-DG6-A，假設出口圓形亮區 Ø22 mm、晶粒有效全寬 1.5 mm、晶粒位於名目前焦面。正對卡取 W(z) ≈ 22 ＋ z × 1.5／20.1，單位 mm。晶片姿態長軸近似再乘 1／cos 24°。磨砂散射、鏡距偏差和截光都會改變分布，實測 W50、W10 請從各站照片讀。</p></details>
+</section>
+<div id="spot-reader" hidden>
+  <div id="spot-axis" role="group" aria-label="白卡亮度剖線"><button type="button" data-axis="W" aria-pressed="true">橫切 W</button><button type="button" data-axis="H" aria-pressed="false">縱切 H</button></div>
+  <canvas id="spot-profile" width="440" height="144" role="img"></canvas>
+  <p id="spot-example"></p>
+</div>
+<section id="projection-panel" hidden aria-label="投影端白卡比較">
+  <div class="projection-switch" role="group" aria-label="投影擺法"><b>選投影鏡</b><button data-layout="none">不放鏡</button><button data-layout="single">100 mm 正鏡</button><button data-layout="relay">理想 4f（100＋100）</button><button data-layout="ttl">TTL180-A</button><button data-layout="c6">研究 C6（4f／Plössl）</button></div>
+  <p id="projection-geometry"></p>
+  <div class="projection-slider"><label for="projection-z">DMD 到白卡</label><input id="projection-z" type="range" min="1" max="760" step="1" value="400"><output id="projection-reading" for="projection-z"></output></div>
+  <div class="projection-stops" role="group" aria-label="移動白卡"><button data-stop="near">靠近晶片</button><button data-stop="orders">看方向／級斑</button><button data-stop="image">看清楚的十字</button></div>
+  <div class="projection-card-view"><figure class="projection-input"><div class="projection-cross" role="img" aria-label="固定輸入的亮十字，A 在中心，B 在上端"><span>A</span><span>B</span></div><figcaption>DMD 圖樣</figcaption></figure><figure><canvas id="projection-card" width="256" height="144" role="img"></canvas><figcaption>當前白卡 · 正面放大</figcaption></figure><p id="projection-observation" aria-live="polite"></p></div>
+  <div id="projection-iris-controls" class="projection-slider"><label for="projection-iris">光闌直徑</label><input id="projection-iris" type="range" min="0" max="12" step="0.1" value="10.7"><output id="projection-iris-reading" for="projection-iris"></output></div>
+  <div class="projection-switch projection-traces" role="group" aria-label="追蹤物點"><span>追蹤光線</span><button data-trace="both">A＋B</button><button data-trace="A">A 十字中心</button><button data-trace="B">B 十字上端</button></div>
+  <div id="projection-iris-views" class="projection-card-view"><figure><canvas id="projection-pupil" width="256" height="144" role="img" aria-label="光闌上五條入射方向的落點"></canvas><figcaption>光闌上的方向 · 圓點通過／叉號擋住</figcaption></figure><figure><canvas id="projection-sample" width="256" height="144" role="img" aria-label="移走白卡後的樣品十字示意"></canvas><figcaption>抽走白卡後的樣品面</figcaption></figure><p id="projection-pupil-note"></p></div>
+  <details><summary>跟著十字中心 A、上端 B 各走一次</summary><p>在 100 mm 單鏡和理想 4f 間切換，讓卡停在 400 mm，看藍色 A 光束和紫色 B 光束。單鏡離晶片 200 mm，每束出鏡後就往自己的像點會聚。4f 的第一顆鏡離晶片 100 mm，A 出鏡後是一束平行光，B 也各自平行，但整束方向帶斜角。第二顆鏡依兩束的方向，把它們分別聚到 A′、B′。距離都從晶片沿光路量。</p><p>兩套都把光闌置於第一顆鏡的後焦面。同一個出射角來自 A 或 B，都落在光闌同一位置。用側視看穿過光闌中心的 B 光線：單鏡後段斜向 B′；理想 4f 經第二鏡後沿投影軸方向抵達 B′。<a href="https://web.mit.edu/2.710/Fall06/2.710-wk15-a-sl.pdf#page=7">MIT 4f 平面示意</a></p></details>
+</section>
+<div class="legend"><span><i class="green"></i>照明</span><span><i class="blue"></i>投影</span><span><i class="gold"></i>收像</span><small>光路亮點依序標出傳播方向，距離為名目值，鏡座及微小結構示意放大。</small></div></section>
+<aside><div class="lessonhead"><small id="count"></small><div id="dots"></div></div><h2 id="heading"></h2><p class="intro" id="intro"></p><figure id="assembly-observe" hidden><figcaption><span id="assembly-plane"></span><small>分布示意</small></figcaption><canvas id="assembly-image" title="示意圖，光斑與亮度待實測" width="440" height="156" role="img"></canvas><p id="assembly-effect"></p></figure><article id="instructions"></article><div class="paging"><button id="prev">← 上一課</button><button id="next">下一課 →</button></div></aside></div>
+<section id="dmd-diffraction" class="inspection" aria-labelledby="diffraction-title">
+  <div class="layout-head">
+    <h2 id="diffraction-title">DMD 繞射｜這些亮點在哪裡？</h2>
+    <a class="photo" href="#dmd-orders">回 3D 看單色理想級斑 →</a>
+  </div>
+  <section id="dmd-angle-comparison" aria-labelledby="angle-comparison-title">
+    <div class="layout-head"><h3 id="angle-comparison-title">改 LED 入射角，原位的鏡頭接得到嗎？</h3><a class="photo" href="#dmd-angle-3d">到 3D 俯視光路 →</a></div>
+    <p><strong>24° 是你現在的首拍擺法。</strong> 切 12° 或 47.9° 是在模型裡移 LED 的方向，DMD 的 45° 面內轉角、微鏡的 +12° 和原鏡孔都保持固定。</p>
+    <div class="inspection-controls">
+      <div id="incidence-options" role="group" aria-label="LED 入射角"><button type="button" data-incidence="24">24°｜首拍</button><button type="button" data-incidence="12">12°｜比較</button><button type="button" data-incidence="47.9">47.9°｜理想峰</button></div>
+      <label>原位開口
+        <select id="incidence-aperture"><option value="12">Ø12 mm（光闌例）</option><option value="16" selected>Ø16 mm（光闌例）</option><option value="45.72">Ø45.72 mm（淨孔例）</option></select>
+      </label>
+    </div>
+    <figure class="incidence-figure">
+      <canvas id="incidence-image" width="640" height="350" role="img"></canvas>
+      <figcaption>白卡暫放在原鏡入口平面，距 DMD 200 mm。藍點是 ON 包絡中心，金圈是最靠近包絡中心的名目級次。鏡孔標在 0° 軸上。</figcaption>
+    </figure>
+    <p id="incidence-result" role="status" aria-live="polite"></p>
+    <p>圖只判定兩個中心是否落進所選開口。中心落在外側時，原鏡仍可能收到其他級次或 LED 展寬的光。實際收光要比同一開口的全 ON／OFF 和像面條紋。</p>
+    <details>
+      <summary>角度為什麼不同？偏了可以移鏡嗎？</summary>
+      <p><strong>微鏡傾 12° 是固定的。</strong> 從同一條晶片法線看，入射角 α 量到 LED 所在的方向，綠色箭頭朝 DMD。出射角 β 量到藍光往外走的方向。在全 ON 的幾何近似下 β＝2×12°−α，24° 入射讓主光沿 0° 出去。角度改掉，可以把鏡頭移到新主光軸並轉向，再對樣品重新找像面。投影相對樣品的方向也會跟著改。</p>
+      <p><strong>原文實驗段的 473 nm 是雷射波長，10.8 µm 是相鄰微鏡中心間距。</strong> 你的例子用 450 nm LED 與 7.56 µm 節距。−14.7°／+38.7° 是按原文條件推導的候選入射角。每個入射角換算出射角後，兩者剛好互換。<a href="https://www.institut-langevin.espci.fr/biblio/2026/5/19/2378/files/Popoff_2026_J._Phys._Photonics_8_023002.pdf#page=9">Popoff 等人的實驗段</a></p>
+      <p><strong>閃耀改變各階分到多少光。</strong> 它可提高目標階與投影鏡孔重合的光量，也會改變雜散階、ON／OFF 漏光及成像對比。閃耀指標 μ 表示名目階次靠近包絡中心的程度，瓦數和條紋對比需要另外查。</p>
+    </details>
+  </section>
+  <h3>固定 24°｜比較雷射、LED 的後焦面圖</h3>
+  <p>讓 DMD 全 ON。照到陣列的許多微鏡以固定間距排列，反射光在某些出射方向特別強。<strong>後焦面的一個亮點代表一個出射方向</strong>。這些點是受照微鏡共同形成的，沒有「一個點對應一片微鏡」的關係。</p>
+  <div class="diffraction-grid">
+    <figure>
+      <div class="inspection-controls">
+        <label>照明情況
+          <select id="diff-source"><option value="single">只照一片微鏡</option><option value="laser">照到許多微鏡｜理想雷射</option><option value="led" selected>照到許多微鏡｜藍光 LED</option></select>
+        </label>
+        <label id="diff-angle-control">入射角展寬（示例）
+          <select id="diff-angle"><option value="0">只看波長展寬</option><option value="0.5">0.5°</option><option value="2" selected>2°</option><option value="4">4°</option></select>
+        </label>
+      </div>
+      <div class="diff-illumination" id="diff-illumination" data-mode="led">
+        <svg viewBox="0 0 120 66" aria-hidden="true">
+          <defs><pattern id="diff-mirror-grid" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="12" height="12" rx="1" fill="none" stroke="#8da6a4"/></pattern></defs>
+          <rect x="4" y="4" width="112" height="58" rx="5" fill="#26424b"/>
+          <rect class="diff-many" x="28" y="14" width="70" height="42" fill="#8bc5f4"/>
+          <rect class="diff-one" x="56" y="28" width="14" height="14" fill="#ffd493"/>
+          <rect x="14" y="14" width="98" height="42" fill="url(#diff-mirror-grid)"/>
+        </svg>
+        <span id="diff-lit-note">DMD 晶片面｜光照到許多微鏡</span>
+        <span class="diff-to-focus">經投影鏡 → 下圖的後焦面</span>
+      </div>
+      <canvas id="diff-map" width="560" height="395" role="img" aria-label="鏡後焦面級斑示意"></canvas>
+      <figcaption id="diff-caption" aria-live="polite"></figcaption>
+    </figure>
+    <div class="diffraction-copy">
+      <h3>讀懂圖上的點</h3>
+      <p>點標成 (m,n)，是沿微鏡陣列兩個方向數的級次。圖用十字標出晶片法線，放大它附近的幾階。DLP6500 節距 7.56 µm、450 nm、沿指定對角斜入射 24° 時，按圖中編號靠法線的是 (5,5)，鄰階在 100 mm 鏡的方向面相隔約 6 mm。微鏡的傾角會影響哪幾階較亮。</p>
+      <p><strong>零階 (0,0) 在哪？</strong> 它沿晶片平面作鏡面反射時的方向，本例與法線約差 24°，在這張中央放大圖外。雷射實驗常用顯示的長週期條紋產生 0、±1、±2 階，再用光闌選階。這些是圖樣產生的階次，和這裡全 ON 看到的微鏡晶格級次要分開讀。</p>
+      <h3>這顆 LED 可能看到什麼？</h3>
+      <p>M450LP2 型錄是 450 nm、光譜半高全寬 18 nm。各波長把點拉到略不同的位置，ACL 後的入射方向分布也會把級斑鋪開。可能留下幾個淡亮團，也可能疊成一團。下拉選單的角度是示例，實際角展寬、級斑強弱與鏡孔截光待量。</p>
+    </div>
+  </div>
+  <h3>白卡放在哪裡？</h3>
+  <figure class="diff-planes">
+    <svg viewBox="0 0 660 164" role="img" aria-labelledby="diff-plane-title diff-plane-desc">
+      <title id="diff-plane-title">從 DMD 到方向面與樣品像面</title>
+      <desc id="diff-plane-desc">以 100 mm 單薄鏡、1 倍投影為例，DMD 是零。投影鏡在 200 mm，鏡後焦面在 300 mm，樣品像面在 400 mm。入口查 ON/OFF，方向面看級斑，像面看十字。</desc>
+      <path d="M55 63H609" stroke="#899d93" stroke-width="2"/>
+      <path d="M55 38V88M330 38V88" stroke="#265c89" stroke-width="6"/>
+      <path d="M467.5 38V88" stroke="#18705a" stroke-width="6"/>
+      <path d="M605 38V88" stroke="#864813" stroke-width="6"/>
+      <text x="55" y="25">DMD</text><text x="330" y="25">投影鏡入口</text>
+      <text x="467.5" y="25">後焦面</text><text x="605" y="25">樣品像面</text>
+      <text x="55" y="115">0</text><text x="330" y="115">200 mm</text>
+      <text x="467.5" y="115">300 mm</text><text x="605" y="115">400 mm</text>
+      <text x="55" y="144">打到哪裡</text><text x="330" y="144">查 ON／OFF</text>
+      <text x="467.5" y="144">看方向／級斑</text><text x="605" y="144">看十字／條紋</text>
+    </svg>
+    <figcaption>100 mm 單薄鏡、1× 的名目位置，沿投影軸由 DMD 起量。實鏡的方向面從<strong>後主面</strong>往樣品量約一個焦距，再前後微掃找級斑。對焦十字時把卡往後移到樣品像面。</figcaption>
+  </figure>
+  <h3>平常投影時，級斑會怎麼到樣品？</h3>
+  <p>微鏡反射時就會繞射。100 mm 鏡後約 100 mm 的平面，方便把不同方向分開觀察。用低電流從側面看白卡。雷射的級斑可能清楚分離；LED 的寬譜和入射角範圍會讓斑變寬，可能只剩相連的亮團。看完取走白卡。</p>
+  <p>首拍把樣品放在十字最清楚的像面。1× 的單薄鏡例約在鏡後 200 mm。此時讓投影鏡接收開口範圍內的 ON 光，近法線的亮區可能含幾階交疊；由投影入口和光闌決定哪些方向能通過。檢查同一開口的全 ON／OFF，再用樣品面的條紋清晰度和對比確認可用。</p>
+  <div id="dmd-a1" class="diff-a1">
+    <h3>A1 是什麼？</h3>
+    <p><strong>A1 是封裝接點的座標，也是辨認晶片朝向的基準角。</strong> 從晶片光學窗這一面對照 TI 圖 13 的 <span lang="en">Package Pin A1 Corner</span> 和 <span lang="en">Incident Illumination</span> 箭頭，再確認入射側。光要打到微鏡陣列的中心，A1 只用來定方位。看不到封裝標記時，先查手上模組的裝配圖，再以同一卡位的全 ON／OFF 落點驗證。以前白卡站位也用過「A1」縮寫，這裡說的是封裝接點。</p>
+  </div>
+  <p class="diff-sources"><a href="https://www.ti.com/lit/an/dlpa083b/dlpa083b.pdf#page=4">TI 繞射與投影瞳</a> · <a href="https://www.ti.com/lit/ds/symlink/dlp6500fye.pdf#page=28">TI DLP6500 圖 13：A1 和照明方位</a> · <a href="https://www.thorlabs.de/catalogpages/Obsolete/2025/M700L4.pdf#page=13">Thorlabs M450LP2 型錄</a></p>
+</section>
+<section id="inspection" class="inspection" aria-labelledby="inspection-title">
+  <h2 id="inspection-title">逐站觀察光斑與影像</h2>
+  <div class="inspection-controls">
+    <label>觀察站 <select id="inspection-station" aria-label="觀察站"></select></label>
+    <button id="inspection-prev">前一站</button><button id="inspection-next">下一站</button>
+    <button id="inspection-locate">在 3D 找這一站</button>
+  </div>
+  <div id="inspection-settings" class="inspection-controls">
+    <label id="inspection-led-setting">LED 到卡面 <input id="inspection-distance" type="range" min="25" max="150" step="25" value="50"></label>
+    <label id="inspection-l1-setting" hidden>白卡相對束腰 <select id="inspection-waist" aria-label="白卡相對束腰"><option value="near">束腰前</option><option value="waist">束腰處</option><option value="far">束腰後</option></select></label>
+    <label id="inspection-on-setting" hidden>微鏡狀態 <select id="inspection-on" aria-label="微鏡狀態"><option value="on">全 ON</option><option value="off">全 OFF</option></select></label>
+    <label id="inspection-material-setting" hidden>樣品材質 <select id="inspection-material" aria-label="樣品材質"><option value="matte">霧面靶</option><option value="metal">反光金屬</option></select></label>
+    <label id="inspection-tilt-setting" hidden>感測面 <select id="inspection-tilt" aria-label="感測面"><option value="parallel">平行接收鏡</option><option value="tilted">獨立沙姆初估</option></select></label>
+  </div>
+  <div class="inspection-grid">
+    <figure><canvas id="inspection-image" width="560" height="310" role="img"></canvas><figcaption id="inspection-caption"></figcaption></figure>
+    <div class="inspection-copy" aria-live="polite"><h3>看哪個平面</h3><p id="inspection-plane"></p><h3>大小與判讀</h3><p id="inspection-measure"></p><h3>在台上怎麼查</h3><p id="inspection-action"></p><p id="inspection-diffraction" hidden><a href="#dmd-diffraction">比較雷射、LED 及白卡位置 →</a></p></div>
+  </div>
+  <details class="on-bench"><summary>在台上怎麼用白卡量尺寸</summary><p>用霧面白卡，沿光束移到要量的位置。量束寬時卡面正對光束，尺放同一平面。看 DMD 覆蓋時，再把卡轉到晶片姿態。固定電流、相機曝光與增益，拍 LED 開與關的線性影像。扣背景後，沿斑心的橫直剖面讀同一峰值的 50% 核心寬與 10% 光暈寬。飽和先降曝光重拍，峰值多個時各自記錄。投影像面量圖樣間距與對比，接收端拍刻度靶來驗倍率與焦面。</p></details>
+  <details><summary>怎麼判斷需不需要外側 L1、L2</summary><p>先架 LED＋ACL，依次查晶片四角、全 ON／OFF 投影入口和已對焦霧面靶的條紋。三項都可用，先沿用直照。<a href="#walk-2">用三站手量表和雙鏡判讀順序</a>。原雙鏡已架好時，先記鏡位再做同條件比較。</p></details>
+  <details id="projection-compare"><summary>為什麼要投影鏡？單鏡、TTL180-A 與原設計的 4f／Plössl</summary>
+    <p id="projection-guide">讓 DMD 顯示一個大十字。朝 ON 方向收光、對焦在晶片的相機可以拍到十字，因為它的鏡頭把各區微鏡的亮暗成像在感測器上。眼睛也有這種成像能力。實作請用低電流和相機畫面，或從側面看霧面靶，避免直視反射光束。</p>
+    <p>若把相機換成遠處的一張白卡，只剩卡面直接接光。近處有時可辨粗圖案的輪廓；隨傳播距離增加，LED 照到每區的角度範圍與微鏡繞射會讓相鄰亮區的光互相重疊。投影鏡能把同一個晶片位置出來、落在鏡頭不同部位的光，重新會聚到樣品上的同一小區域，於是能找到可對焦、可量倍率的實像。</p>
+    <dl class="projection-layouts">
+      <dt>中央 4×4 首拍</dt><dd>DMD → 約 200 mm → 一組 100 mm 正鏡 → 約 200 mm → 霧面靶。這是教室的 1× 示範。兩段從各自主面量，途中在後主面下游 100 mm 看光的方向，再往下游到 200 mm 看十字或條紋。</dd>
+      <dt>研究推薦 C6</dt><dd>DMD → 第一組 Plössl → 中央光闌 → 第二組 Plössl → 樣品。4f 指兩組鏡如何把物面接到像面；Plössl 指每組內的鏡片配置。每組各用兩顆 ACT508-250-A，曲面相對、間隙 2 mm，共四顆。530 nm、7.5 mm 視野的名目處方中，DMD 到第一鏡為 115 mm，總長約 526 mm，倍率 −1。這些是設計數字；450 nm 首拍及實台像質另驗。</dd>
+      <dt>借第二顆 TTL180-A</dt><dd>可先作中央首拍候選。TTL180-A 原設計接收無限遠校正物鏡送來的平行光，用於有限物距 1× 時，按焦距 180 mm 粗取物距、像距各 360 mm。厚鏡的主面與外殼基準有偏移，鏡上標的 WD 133.5 mm 適用於平行光入射。先確認台面空間與入口收光，再在霧面靶量雙線間距及四角對比。薄鏡模型總長約 720 mm。若限制入瞳 Ø18 mm、距物點約 360 mm，物方 NA 約 0.025。進光量需在相同圖樣與曝光下實測。</dd>
+    </dl>
+    <p>找替用鏡時先量台面可留的投影長度。1× 薄鏡初估需要約 4 倍焦距，再查 450 nm 鍍膜、裝座後淨口徑、與照明臂的空間，以及 1× 下的中央與四角像質。AC508-100-A 是一顆正消色差膠合雙片鏡，裝成一組。若較強曲面朝 DMD，450 nm 空氣近軸例的物側、像側頂點距分別約 198.5／188.5 mm。先找清晰像，再試鏡旁 iris，於同一曝光比較亮度與線緣。鏡旁光闌和第五課的後焦面光闌位置不同。詳見<a href="首拍架設手冊.html#layout">首拍手冊距離表</a>。若現場可借 AC508-075-A，焦距 75 mm 的初擺為 150＋150 mm，需重查靠近 DMD 的鏡座是否擋到 24° 照明；首拍手冊的 LED 試擺在 110 mm，75 mm 鏡座容易和照明臂打架，首拍先用 f≈100。用間隔 200 個微鏡節距的雙線驗 1.512 mm，再投所需條紋查對比。<a href="https://www.thorlabs.com/catalogpages/Obsolete/2020/AC508-400-A.pdf#page=11">Thorlabs 正消色差鏡型號表</a></p>
+    <p>理想 4f 的鏡位是 DMD → 第一組前焦距 → 第一組鏡 → 兩組的共焦面 → 第二組鏡 → 第二組後焦距 → 樣品，倍率大小為兩組有效焦距之比。照明用的外側 L1／L2 位於 DMD 上游，另外調整打在晶片上的光束。<a href="https://web.mit.edu/2.710/Fall06/2.710-wk15-a-sl.pdf#page=7">MIT 的 4f 平面示意</a></p>
+  </details>
+</section>
+<template id="walk-template">
+  <aside id="walk-panel" aria-label="七步架設導覽">
+    <div class="walk-nav"><span id="walk-count" role="status"></span><a href="#bench-assembly">離開導覽</a></div>
+    <h2 id="walk-title"></h2>
+    <p id="walk-action"></p>
+    <section class="walk-measure"><h3>尺放在哪裡</h3><p id="walk-measure"></p></section>
+    <div id="walk-options"></div>
+    <figure id="walk-observation"><figcaption id="walk-plane"></figcaption>
+      <canvas id="walk-image" width="480" height="192" role="img"></canvas>
+      <div id="walk-cards" hidden></div>
+    </figure>
+    <p id="walk-reading" aria-live="polite"></p><p id="walk-fix"></p>
+    <div id="walk-manual-spot" hidden></div>
+    <div id="walk-coverage" hidden></div>
+    <div class="walk-links">
+      <a href="#horizontal-layout" id="walk-layout" hidden>打開水平擺位俯視圖</a>
+      <a href="#card-photo" id="walk-real" hidden>開啟四站白卡實測 →</a>
+      <a href="#dmd-diffraction" id="walk-diffraction" hidden>看繞射級斑與 A1 圖解 →</a>
+    </div>
+    <div class="walk-paging"><button type="button" id="walk-prev">← 上一步</button><button type="button" id="walk-next">下一步 →</button></div>
+  </aside>
+</template>
+<section class="syllabus"><h2>組裝課程</h2><nav id="chapters" aria-label="課程步驟"></nav></section>
+
+<details><summary>量尺基準與圖例限制</summary><p>DMD 晶片面直立，在自身平面內轉約 45°，讓指定入射對角水平。LED 軸與桌面平行，俯視與晶片法線夾 24°。樣品的投影軸與相機接收軸另相對樣品法線取 0° 與 −30°。投影兩段的 200 mm、接收物距 456.9 mm 都以主面為基準。233.0 mm 量的是 TTL 後側 WD 基準端面到相機法蘭。主面、窗片與鏡框的機械偏移須查實物。直照模型採黑筒出口至晶片 110 mm。實台可在 100–150 mm 內試擺，並檢查 LED 外殼不碰投影鏡座、不擋 ON 光。光束準直程度和斑寬應用三站白卡量；實際有效區域與高度要以台架標定驗證。</p><p><a href="THREE-LICENSE.txt">Three.js 授權</a></p></details></main>
+<script src="three.min.js"></script><script src="lessons.js"></script><script src="assembly.js"></script><script src="assembly-view.js"></script><script src="white-card.js"></script><script src="card-photo-format.js"></script><script src="card-photo-measure.js"></script><script src="card-photo.js"></script><script src="projection.js"></script><script src="dmd-diffraction.js"></script><script src="dmd-angle-lab.js"></script><script src="bench.js"></script><script src="inspection.js"></script><script src="manual-spot.js"></script><script src="card-coverage.js"></script><script src="walk-lab.js"></script><script src="classroom.js"></script></body></html>

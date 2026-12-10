@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首拍架設手冊｜BGA169 中央 4×4</title>
+<link rel="stylesheet" href="classroom.css"><link rel="stylesheet" href="guide.css"></head>
+<body class="guide">
+<header><div class="brand"><span class="mark" aria-hidden="true">◈</span> 光學實驗室 <i>/</i> <span>首拍架設手冊</span></div><a href="index.html">回 3D 組裝教室 ↗</a></header>
+<main>
+<h1>首拍架設手冊</h1>
+<p><a href="bench-walkthrough.html">第一次上台：逐步架設與判讀</a> · <a lang="en" href="bench-walkthrough.html#english">English bench walkthrough</a> · <a href="index.html#card-photo">從白卡照片量寬高</a></p>
+<p class="lead">樣品 A（OV00491 BGA169，13×13，球距約 0.50 mm、球徑約 0.30 mm、球高約 0.27 mm，皆為自量值）的中央 4×4。投影沿樣品法線（0°），相機 B＋TTL180-A 沿樣品法線指定的 −30° 側斜收，LED 黑筒直接照 DMD，不加 L1／L2，投影端用一片焦距約 100 mm 的鏡片加 iris。這頁照實驗室的順序寫：先懂光怎麼走，再一步一步架，最後拍。</p>
+<div class="pills"><span class="pill warn">台架測試，不是正式實驗；結果不能當金屬精度或主線數字</span><span class="pill">原稿 2026-12-09 · 光路與量測教學複核 2026-12-10</span></div>
+<p style="font-size:13px;color:#52625b">數字標記：<span class="tagk k-spec">規格</span>原廠型錄　<span class="tagk k-der">推導</span>由規格計算，未實測　<span class="tagk k-try">試擺</span>先放這裡，現場可改　<span class="tagk k-meas">現場量</span>只能在台上量　<span class="tagk k-rec">建議</span>建議值，不是凍結門檻</p>
+<nav class="toc" aria-label="目錄"><a href="#layout">1 光路與距離</a><a href="#basics">2 架設常識</a><a href="#path">3 光怎麼走</a><a href="#parts">4 器材</a><a href="#steps">5 架設步驟</a><a href="#spot">6 光斑怎麼量</a><a href="#collimation">7 怎麼知道準直</a><a href="#power">8 要不要功率計</a><a href="#shoot">9 拍攝</a><a href="#trouble">10 問題速查</a><a href="#patterns">11 對準用圖</a><a href="#record">12 紀錄表</a><a href="#glossary">13 名詞小抄</a><a href="#sources">14 出處與限制</a></nav>
+
+<section class="card" id="layout"><h2>1　光路與距離（俯視）</h2>
+<figure class="svgfig">
+<svg viewBox="0 0 760 530" role="img" aria-labelledby="lay-t lay-d">
+<title id="lay-t">首拍光路俯視圖</title>
+<desc id="lay-d">DMD 在左、投影鏡與 iris 在中、樣品 A 在右。相機 B 與 TTL180-A 從 A 往左下 30°。LED 黑筒與晶片同高，俯視自 DMD 前方偏 24°。OFF 光和窗片反光各由黑卡擋住。</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#44514c" stroke-width="1.5"/></marker></defs>
+<g font-size="12.5" fill="#24342f">
+<!-- legend -->
+<line x1="22" y1="40" x2="52" y2="40" stroke="#2f7fd0" stroke-width="2.5"/><text x="60" y="44">LED 照明</text>
+<line x1="22" y1="60" x2="52" y2="60" stroke="#d8642c" stroke-width="2.5"/><text x="60" y="64">DMD 投影（ON 光）</text>
+<line x1="22" y1="80" x2="52" y2="80" stroke="#1c9b72" stroke-width="2.5"/><text x="60" y="84">相機收光</text>
+<line x1="22" y1="100" x2="52" y2="100" stroke="#8a8f88" stroke-width="1.6" stroke-dasharray="5 4"/><text x="60" y="104">OFF 光、窗片反光</text>
+<rect x="34" y="113" width="6" height="16" fill="#222"/><text x="60" y="125">黑卡（擋光）</text>
+<!-- total dimension -->
+<line x1="347" y1="22" x2="688" y2="22" stroke="#44514c" stroke-width=".8" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="517" y="15" text-anchor="middle">DMD 微鏡面 → A：約 407 mm（AC508-100-A 空氣近軸例）</text>
+<!-- DMD -->
+<rect x="318" y="118" width="18" height="64" rx="2" fill="#cfd6d2" stroke="#8a948f"/>
+<rect x="336" y="136" width="8" height="28" fill="#5d6f69"/>
+<text x="312" y="112" text-anchor="end">DMD</text>
+<!-- stray beams -->
+<line x1="346" y1="150" x2="417" y2="229" stroke="#8a8f88" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="410" y1="236" x2="424" y2="222" stroke="#222" stroke-width="5"/>
+<text x="428" y="234">黑卡（OFF 光）</text>
+<line x1="346" y1="150" x2="438" y2="191" stroke="#8a8f88" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="433" y1="201" x2="443" y2="181" stroke="#222" stroke-width="5"/>
+<text x="452" y="205">黑卡（窗片反光）</text>
+<!-- ON beam -->
+<line x1="345" y1="150" x2="513" y2="150" stroke="#d8642c" stroke-width="2.5"/>
+<line x1="531" y1="150" x2="687" y2="150" stroke="#d8642c" stroke-width="2.5"/>
+<!-- lens + iris -->
+<rect x="513" y="128" width="17" height="44" rx="6" fill="#f6c9ad" stroke="#b8714c"/>
+<rect x="533" y="126" width="3" height="16" fill="#222"/><rect x="533" y="158" width="3" height="16" fill="#222"/>
+<text x="522" y="190" text-anchor="middle">投影鏡</text>
+<text x="548" y="124">iris Ø12–16</text>
+<!-- axis distance boxes -->
+<rect x="398" y="141" width="70" height="18" rx="4" fill="#fffdf5" stroke="#d8642c"/><text x="433" y="154" text-anchor="middle">≈198.5</text>
+<rect x="570" y="141" width="96" height="18" rx="4" fill="#fffdf5" stroke="#d8642c"/><text x="618" y="154" text-anchor="middle">≈188.5 再對焦</text>
+<!-- sample + Z stage -->
+<rect x="688" y="134" width="6" height="32" fill="#b9b8a8" stroke="#7d7c6d"/>
+<rect x="696" y="138" width="34" height="24" rx="3" fill="none" stroke="#44514c"/>
+<line x1="700" y1="175" x2="728" y2="175" stroke="#44514c" stroke-width=".8" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="714" y="192" text-anchor="middle">Z 台</text>
+<text x="691" y="126" text-anchor="middle">樣品 A</text>
+<!-- 30 deg arc -->
+<path d="M630 150 A60 60 0 0 0 638 180" fill="none" stroke="#44514c"/>
+<text x="622" y="176" text-anchor="end">30°</text>
+<!-- LED head (rotated along illumination axis) -->
+<line x1="430" y1="113" x2="347" y2="150" stroke="#2f7fd0" stroke-width="2.5" marker-end="url(#ar)"/>
+<g transform="translate(430 113) rotate(-24)">
+<rect x="0" y="-11" width="21" height="22" fill="#2c3a40"/>
+<rect x="21" y="-24" width="38" height="48" rx="3" fill="#a94a42"/>
+</g>
+<text x="422" y="55">LED＋黑筒 · 同高</text>
+<text x="422" y="73">出口 → 晶片 110</text>
+<!-- camera arm -->
+<g transform="translate(690 150) rotate(150)">
+<line x1="6" y1="0" x2="398" y2="0" stroke="#1c9b72" stroke-width="2.5"/>
+<rect x="398" y="-22" width="3" height="15" fill="#222"/><rect x="398" y="7" width="3" height="15" fill="#222"/>
+<rect x="401" y="-24" width="26" height="48" rx="3" fill="#36474c"/>
+<rect x="427" y="-12" width="198" height="24" fill="#5f7176"/>
+<rect x="625" y="-17" width="32" height="34" rx="3" fill="#2d3a3e"/>
+<line x1="640" y1="-13" x2="640" y2="13" stroke="#9fe0c7" stroke-width="2"/>
+</g>
+<text x="530" y="292">A → TTL 入口端：滑動對焦後量</text>
+<text x="372" y="384">Ø15–18 孔卡</text>
+<text x="330" y="404">TTL180-A（∞ 端朝 A）</text>
+<text x="250" y="446">後端至法蘭 ≈233（初擺）</text>
+<text x="128" y="508">相機 B（法蘭→感測面 17.5）</text>
+<!-- inset: view from lens toward DMD -->
+<rect x="530" y="392" width="212" height="134" rx="8" fill="#f3f5ee" stroke="#c8d1c5"/>
+<text x="636" y="410" text-anchor="middle" font-weight="700">從投影鏡往 DMD 看</text>
+<rect x="601" y="430" width="70" height="39" transform="rotate(-45 636 449.5)" fill="#cfd6d2" stroke="#7c8782"/>
+<line x1="596" y1="450" x2="674" y2="450" stroke="#2f7fd0" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="636" y="455" text-anchor="middle" font-size="11.5">ON 光朝你</text>
+<circle cx="563" cy="450" r="6" fill="#2f7fd0"/>
+<line x1="571" y1="450" x2="592" y2="450" stroke="#2f7fd0" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="678" y1="450" x2="706" y2="450" stroke="#8a8f88" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="538" y="502">虛線：指定入射方位水平</text>
+</g></svg>
+<figcaption>LED 出口、晶片中心、投影與接收臂共用高度 H。晶片面直立，從晶片正面看，繞晶片法線轉約 45°，依 A1 把指定照明方向轉到水平。俯視量 24° 入射，110 mm 軸距的桌面分量為向樣品 100.5 mm、向指定側 44.7 mm。相機依樣品法線在 −30° 側。插圖的晶片比例為照明方向示意。</figcaption>
+</figure>
+
+<h3>距離總表</h3>
+<div class="scroll"><table class="t">
+<tr><th>段</th><th>數值（mm）</th><th>從哪個面量到哪個面</th><th>性質</th></tr>
+<tr><td>光軸高度 H</td><td class="num">例 115（100–125）</td><td>桌面 → LED 出口、白卡十字、DMD 晶片中心、投影鏡中心、A 中心、TTL 中心（全部同高）</td><td><span class="tagk k-try">試擺</span>定了就鎖</td></tr>
+<tr><td>LED 黑筒出口 → 晶片中心</td><td class="num">110（100–150 作為試擺範圍）</td><td>沿桌面照明線。從晶片朝 LED 出口量：往 A 100.5、往指定側 44.7、高度差 0。</td><td><span class="tagk k-try">試擺</span>確認外殼不干涉，並以白卡確認 ON 光未被擋</td></tr>
+<tr><td>照明入射角</td><td class="num">24°</td><td>對 DMD 晶片法線，沿微鏡的對角方向（從某一個角落照進來）</td><td><span class="tagk k-spec">規格</span>TI</td></tr>
+<tr><td>DMD 微鏡面 → 投影鏡第一個玻璃頂點</td><td class="num">AC508-100-A：198.5<br>AC254-100-A：199.0<br>f≈100 雙凸：約 195<br>f≈100 平凸：約 196<br>未知鏡片：到前主面約 2f</td><td>上列 AC508 數值以較強曲面朝 DMD、空氣近軸模型計。若確認為 FYE 封裝，計入窗片後，微鏡面到首頂點約 198.9 mm，從窗片外表面量約 197.1 mm。先辨認實物封裝。</td><td><span class="tagk k-der">推導</span>近軸、450 nm；放好後固定</td></tr>
+<tr><td>iris（投影鏡旁）</td><td class="num">Ø12–16（平凸鏡用 Ø12）</td><td>貼著鏡片，A 側或 DMD 側都可以，越近越好（≤5 mm 最好，20 mm 內可）</td><td><span class="tagk k-rec">建議</span></td></tr>
+<tr><td>投影鏡最後頂點 → A 表面</td><td class="num">AC508-100-A：約 187–188（近軸 188.5）<br>AC254-100-A：約 196.5<br>其他：從後主面粗取 2f</td><td>先以對應鏡型擺位，再沿軸移靶找十字最清楚的面。孔徑、波長和鏡片朝向會改變最佳焦點。</td><td><span class="tagk k-meas">現場量</span>對焦決定</td></tr>
+<tr><td>投影倍率</td><td class="num">目標 |M|≈1</td><td>投中心相隔 200 微鏡節距的雙線；1× 時 A 上應為 1.512 mm。M<sub>P</sub>＝量到的間距 ÷ 1.512</td><td><span class="tagk k-meas">現場量</span></td></tr>
+<tr><td>相機觀察軸對樣品法線</td><td class="num">−30°</td><td>兩軸都水平、交在 A 中心。桌上標法：從 A 沿投影軸往 DMD 433、再往指定相機側 250 的點，連到 A 就是 30°</td><td>設計值</td></tr>
+<tr><td>A → TTL 入口端（∞ 端）</td><td class="num">實台對焦後量</td><td>中央倍率 |M|＝0.65 時，沿 −30° 接收軸從靶心到前主面約 456.9 mm。前主面相對入口外殼的位置待確認，先留滑動空間，再用刻度靶定焦、量殼距。</td><td><span class="tagk k-meas">現場量</span></td></tr>
+<tr><td>TTL 相機端端面 → 相機 C 接口法蘭</td><td class="num">233.0</td><td>鏡與感測面平行時，從後側 WD 基準端面到接合法蘭。以實物 WD 133.5＋180×0.65−17.526 計，對焦後再鎖。</td><td><span class="tagk k-der">推導</span>量好後鎖死</td></tr>
+<tr><td>C 接口法蘭 → 感測面</td><td class="num">17.526</td><td>C-mount 標準</td><td><span class="tagk k-spec">規格</span>不用量</td></tr>
+<tr><td>相機孔卡</td><td class="num">Ø15–18</td><td>貼在 TTL 入口端並對心。僅當此孔為限制光闌時，才可由該孔與物點距離估物方 NA；鏡內孔徑亦可能先限光</td><td><span class="tagk k-rec">建議</span></td></tr>
+<tr><td>相機視野</td><td class="num">13.2 × 8.6</td><td>水平含 30° 斜看。中央 4×4（1.8 mm）約 548（水平）× 632（垂直）像素</td><td><span class="tagk k-der">推導</span></td></tr>
+<tr><td>桌面佔地</td><td class="num">約 750 × 500</td><td>相機整組要能沿軸前後移 ±50</td><td><span class="tagk k-der">推導</span></td></tr>
+</table></div>
+<p class="note">為什麼 LED 先放 110 mm：LED 越遠，散熱座越靠近投影鏡座（鏡片在 DMD 前約 200 mm，2 吋鏡座最容易撞到）；越近，散熱座越靠近 DMD 射向投影鏡的 ON 光。110 mm 是兩邊都留空間的試擺值，外殼實際尺寸以現場為準。放好後檢查兩件事：（1）LED 外殼離投影鏡座、iris 座至少 10 mm；（2）關 LED 後檢查機械避讓；開燈時用入口白卡或相機驗證四角通光。改用 150 mm 時，重新查鏡座避讓、晶片四角及 ON 光進鏡。</p>
+</section>
+
+<section class="card" id="basics"><h2>2　架設光路的基本常識</h2>
+<ol>
+<li><b>先定一條光軸，再把東西放上去。</b>光軸是一條水平、離桌面固定高度 H 的直線。DMD 晶片中心、鏡片中心、iris 中心、A 中心、TTL 中心全部調到 H。最方便的高度規：把一個 iris 調到 H 鎖好，拿著它沿線檢查每個元件。</li>
+<li><b>沿著桌上的螺絲孔排。</b>光學桌孔距通常 25 mm（M6）或 1 吋。投影軸沿一排孔，角度用孔排和直角尺定，比量角器準。</li>
+<li><b>兩點對準法。</b>要讓光沿一條線走，就在線上放兩個 iris（都在高度 H）。先用靠近光源的平移讓光穿過近的 iris，再用角度調整讓光穿過遠的 iris，來回幾次就收斂。</li>
+<li><b>一次只動一個東西。</b>動之前用膠帶在桌上貼出底座的邊，記下刻度；看結果；不對就回到膠帶位置。</li>
+<li><b>核對鏡身朝向。</b>ACL 的磨砂平面朝 LED、凸面朝 DMD。TTL180-A 的 ∞ 端朝靶。投影鏡按實際型號與採用的處方安裝，翻面後重新驗倍率及中心、四角的線緣。</li>
+<li><b>拿鏡片只碰邊緣。</b>不要用面紙乾擦；灰塵用吹球。鏡座固定環鎖到不會晃即可，太緊會讓鏡片受力變形。</li>
+<li><b>機構要穩。</b>每根支柱用支柱座＋底座鎖桌面。TTL＋233 mm 套筒＋相機約 30 cm 長，只靠一根柱子會晃；在套筒中段加第二個支撐。</li>
+<li><b>雜散光要擋。</b>遮住環境雜光，保持 LED 散熱通風；DMD 的 OFF 光和窗片反光用黑卡斜擋在桌上（第 5 節步驟 8）。拍照前先拍「LED 關」的暗場。</li>
+<li><b>距離一定要寫基準面。</b>「從窗片外表面量到鏡片第一頂點」比「DMD 到鏡片 198」有用。每一段拍一張有尺的照片。</li>
+</ol>
+<div class="note safe"><b>藍光對準。</b>關閉 LED 後接線與移動元件，按實物與驅動器標示設定電流上限。用能在霧面白卡辨認光斑的低電流工作。
+<ul><li>從側面看白卡或相機畫面，避免直視 LED、晶片或窗片的反射。</li><li>用消光擋板接住全 OFF 與窗片反射，確認擋板沒有切到全 ON 光束。實際方向隨晶片滾轉改變。</li><li>按實驗室規範使用遮光與護目設備；保持 LED 散熱通風。</li></ul></div>
+</section>
+
+<section class="card" id="path"><h2>3　光從頭到尾怎麼走、每段會變成什麼樣子</h2>
+<p>每一段都寫了「正確時你會看到什麼」。大小是幾何估計<span class="tagk k-der">推導</span>，實際以白卡和相機為準。</p>
+<div class="scroll"><table class="t">
+<tr><th>位置</th><th>光的樣子</th><th>大小、角度</th><th>正確時看到</th></tr>
+<tr><td>① LED 晶粒</td><td>M450LP2 的光向多個方向發散。</td><td>ACL 型錄 NA 0.60，空氣中的名目收光半角約 36.9°。實際進光量依鏡距與開口而變。</td><td>在霧面卡上找光斑中心。</td></tr>
+<tr><td>② 黑筒出口 → 白卡</td><td>晶粒大小及磨砂散射會影響光束的角度分布。</td><td>在 30、70、110 mm 固定卡位量 W50／H50 和 W10／H10。光斑尺寸由實拍決定。</td><td>常見亮核心與漸淡外圍；查斑心偏移、單邊截平與暗洞。</td></tr>
+<tr><td>③ 晶片面</td><td>理想圓束以 24° 斜入射，長軸約放大 1.095 倍。</td><td>1× 首拍用中央約 1.80 × 1.80 mm。先以同姿態白卡標四角。</td><td>中心及圖樣四角都照到，鎖緊後重放仍可辨。</td></tr>
+<tr><td>④ DMD → 投影入口</td><td>在指定對角以 24° 入射，全 ON 的幾何主光線沿晶片法線，全 OFF 主光線偏離此軸約 48°。</td><td>450 nm 時近軸相鄰晶格級次在單一晶片軸上約隔 3.4°。LED 光譜與入射角展寬可能使級斑重疊。</td><td>入口白卡全 ON 時亮、全 OFF 時明顯暗。白卡上此時可只見一團光。</td></tr>
+<tr><td>⑤ 鏡旁 iris＋投影鏡</td><td>鏡旁光闌若確實為限制口徑，縮孔時中央通過的光錐變窄。</td><td>200 mm 物距、Ø12–16 mm 開口的薄鏡例，物方 NA 約 0.03–0.04。</td><td>入口亮區對中。比較同曝光下靶面條紋的亮度與線緣，再決定孔徑。</td></tr>
+<tr><td>⑥ A 的平面</td><td>投影鏡讓晶片圖樣在靶上成實像。</td><td>若全片照滿且通光，1× 全片影像約 14.5 × 8.2 mm。</td><td>中央十字有清楚邊緣，雙線中心距可量；再看圖樣區四角。</td></tr>
+<tr><td>⑦ A → TTL</td><td>霧面靶向多方向散射，TTL 收取其中一部分。金屬表面的局部反射方向會影響亮暗。</td><td>在靶上放刻度，由相機拍攝。</td><td>相機可辨認靶的十字與刻度；換金屬後可能出現局部亮點。</td></tr>
+<tr><td>⑧ TTL → 感測面</td><td>縮小 0.65 倍成像</td><td>視野約 13.2×8.6；P32 條紋在畫面上每週期約 74 像素</td><td>十字和 ROI 框在畫面中央、清楚</td></tr>
+</table></div>
+<p>想看立體的光線怎麼走，用 <a href="index.html">3D 組裝教室</a>的「從光源開始」逐件組裝，以及「逐站觀察光斑」。</p>
+</section>
+
+<section class="card" id="parts"><h2>4　器材清單</h2>
+<div class="scroll"><table class="t">
+<tr><th>必要</th><th>用途與注意</th></tr>
+<tr><td>M450LP2＋DC40＋黑筒（ACL2520U-DG6-A、SM1V05、SM1L03、扳手 SPW801）</td><td>照明。先設 DC40 電流上限</td></tr>
+<tr><td>DLP6500 板、控制器、電腦（DMD 當第二螢幕）</td><td>投影圖樣</td></tr>
+<tr><td>f≈100 mm 鏡片＋鏡座（借）</td><td>投影鏡。先確認焦距、藍光鍍膜與通光口徑。同倍率下以霧面靶比較實際像質</td></tr>
+<tr><td>iris（實驗室已有）</td><td>投影鏡旁的光圈；也可當高度規</td></tr>
+<tr><td>TTL180-A、SM2 套筒與 SM2→C 轉接（總長 233.0）、相機 B（Basler acA4024-29um）＋USB3 線</td><td>收光。孔卡 Ø15–18 用黑卡打洞即可</td></tr>
+<tr><td>霧面平板</td><td>陶瓷片、噴砂鋁或霧面漆金屬板。不要用白紙（不平、纖維）或 PTFE／白塑膠（藍光會滲進材料，條紋變淡、相位偏）</td></tr>
+<tr><td>刻度板或網格片</td><td>量倍率、量相機 px/mm</td></tr>
+<tr><td>Z 平移台（行程 ≥1 mm、刻度 ≤10 µm）或塊規／塞尺</td><td>對焦與高度標定</td></tr>
+<tr><td>樣品 A＋直立小板、可撕雙面膠</td><td>夾具不能比 A 表面凸出（會擋 30° 視線）</td></tr>
+<tr><td>支柱、支柱座、底座、直角尺、鋼尺、捲尺</td><td>—</td></tr>
+<tr><td>白卡（霧面）、黑卡、黑布、膠帶、手機</td><td>看光斑、擋光、拍照記錄</td></tr>
+<tr><th>選用</th><th></th></tr>
+<tr><td>第二個 iris</td><td>相機孔卡改用 iris；或兩點對準法</td></tr>
+<tr><td>可移動的霧面十字卡</td><td>在近、遠兩站檢查同一條中心線</td></tr>
+<tr><td>功率計</td><td>見第 8 節；第一次架設不需要</td></tr>
+<tr><td>ND 濾片、藍光防護眼鏡</td><td>金屬亮點太亮時；安全</td></tr>
+</table></div>
+<p class="note"><b>拍攝程式：</b>Plan v0.1（SHA-256 <code>5b3acd00…a967</code>）已核准，程式在 <code>器材/首拍程式/</code>：條紋即時產生並由 Python 全螢幕顯示在 DMD，相機用 pypylon 取像，現場可用 <code>quicklook.py</code> 解相與算高度；操作見該資料夾的 <code>README.md</code>。條紋組：X、Y 各 4 種週期（X 2048／240／80／32 px，Y 1152／240／80／32 px）× 8 步相移。第 11 節的對準用圖與程式內建的完全相同（KA2 逐像素核對）。</p>
+</section>
+
+<section class="card" id="steps"><h2>5　架設步驟（第一天：架光路）</h2>
+<p>每一步打勾會存在這台電腦的瀏覽器裡（重新整理不會不見）。步驟順序：先定投影軸 → DMD → 找照明角落 → 投影鏡 → 對焦 → 相機 → 擋雜散光 → 量均勻度。</p>
+
+<div class="step" data-step="0"><header><span class="no">0</span><h3>準備</h3></header>
+<ul class="chk">
+<li><input type="checkbox" data-k="s0a" id="s0a"><label for="s0a">清點第 4 節器材；確認借到的投影鏡型號、焦距（看鏡框刻字），填進第 12 節紀錄表。</label></li>
+<li><input type="checkbox" data-k="s0b" id="s0b"><label for="s0b">電腦裝好 pylon；DMD 接成第二螢幕：1920×1080、縮放 100%、關閉夜間模式／HDR／色彩管理。</label></li>
+<li><input type="checkbox" data-k="s0c" id="s0c"><label for="s0c">從第 11 節下載對準用圖（全白、全黑、十字、ROI 框、雙線、1 px 棋盤格、16 px 對焦條、灰階）。</label></li>
+<li><input type="checkbox" data-k="s0d" id="s0d"><label for="s0d">DC40：電流上限設 ≤2000 mA，工作電流先設 50–100 mA。</label></li>
+</ul></div>
+
+<div class="step"><header><span class="no">1</span><h3>定基準：光軸高度與兩條軸線</h3></header>
+<dl><dt>做法</dt><dd>選 H（例 115 mm）。沿一排螺絲孔貼膠帶標出投影軸，標出 A 的位置當原點。從 A 往 DMD 方向 433 mm、再往側邊 250 mm 標一點，連到 A 就是 30° 的相機軸。標定為 −30° 的一側供相機使用，LED 的入射對角另外依 DMD 封裝定。</dd>
+<dt>正確</dt><dd>兩條軸線交在 A 的標記；用 iris 當高度規檢查各元件位置的高度都是 H。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s1" id="s1"><label for="s1">H、投影軸、A 原點、指定側 −30° 線已標好</label></li></ul></div>
+
+<div class="step"><header><span class="no">2</span><h3>放 Z 台與霧面平板（暫代樣品 A）</h3></header>
+<dl><dt>做法</dt><dd>Z 台的移動方向沿投影軸（也就是 A 的法線）。平板中心高 H，板面用直角尺對齊孔排、垂直投影軸，中心貼十字記號。</dd>
+<dt>為什麼</dt><dd>板面不垂直，正投影就變斜投影，左右兩邊離焦不同。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s2" id="s2"><label for="s2">Z 台、平板就位，板面垂直投影軸</label></li></ul></div>
+
+<div class="step"><header><span class="no">3</span><h3>放 DMD</h3></header>
+<dl><dt>做法</dt><dd>晶片中心高 H、在投影軸上、離 A 約 407 mm（AC508-100-A 空氣近軸例；其他鏡型依距離表粗擺後對焦）。晶片面用直角尺對齊孔排，垂直投影軸。開機，投「全白」。</dd>
+<dt>檢查</dt><dd>關光時以兩個同高標記檢查晶片中心與投影軸，以直角尺粗校晶片面。裝好後以 ON／OFF 差異及實際十字像驗證。</dd>
+<dt>正確</dt><dd>晶片正對投影軸，中心在軸上。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s3" id="s3"><label for="s3">DMD 就位、正對投影軸、顯示全白</label></li></ul></div>
+
+<div class="step"><header><span class="no">4</span><h3>架 LED 黑筒、找 ON 角落（最重要的一步）</h3></header>
+<dl><dt>組黑筒</dt><dd>ACL 磨砂平面朝 LED、凸面朝外。SM1V05 先轉到中間；要不要細調準直見第 7 節，以白卡與霧面條紋判讀。</dd>
+<dt>放位置</dt><dd>按 TI 封裝圖用 A1 辨認指定進光角。晶片面保持直立，在面內轉到指定照明方向水平，已轉好可沿用。LED 出口和晶片中心取同高。用鐵塊底座沿桌面照明線滑動直立白卡，在 30、70、110 mm 正對光束量三站。再保持 110 mm 卡心不動，水平轉 24° 到晶片面，確認四角。抽卡後裝回 DMD。</dd>
+<dt>測試</dt><dd>在 DMD 出射側沿投影軸放白卡（可先試距晶片 150 mm，確定卡片和支架避開入射光）。切全白、全黑，對照下表。</dd></dl>
+<div class="scroll"><table class="t">
+<tr><th>全白時軸上白卡</th><th>全黑時軸上白卡</th><th>表示</th><th>怎麼改</th></tr>
+<tr><td>亮</td><td>暗，光跑到另一側下方</td><td>角落正確</td><td>—</td></tr>
+<tr><td>暗</td><td>亮</td><td>可能入射方位相反，或顯示黑白對應顛倒</td><td>先查實際顯示狀態與 A1，再沿指定入射對角重對</td></tr>
+<tr><td>暗，光在斜方向</td><td>暗，光在另一個斜方向</td><td>可能用錯對角或未對心</td><td>查 A1、晶片照明範圍與進鏡開口</td></tr>
+<tr><td>亮</td><td>也亮</td><td>窗片反光、照明直接打到卡、或環境光</td><td>先擋光、關燈再測</td></tr>
+</table></div>
+<dl><dt>確認後</dt><dd>保持相機在樣品法線的 −30° 側。沿實際 OFF 光與窗片反射方向放消光擋板，切回全 ON 檢查入口仍通光。</dd>
+<dt>正確</dt><dd>全白時軸上一團亮光（白卡在 150 mm 處，這團光是模糊的，不是清楚的矩形），全黑時同一入口應明顯變暗。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s4a" id="s4a"><label for="s4a">ON 角落確認（記在紀錄表：從投影鏡往 DMD 看是哪個角落）</label></li><li><input type="checkbox" data-k="s4b" id="s4b"><label for="s4b">相機那一側決定好</label></li></ul></div>
+
+<div class="step"><header><span class="no">5</span><h3>放投影鏡與 iris</h3></header>
+<dl><dt>做法</dt><dd>鏡片中心高 H、在投影軸上，依鏡型量尺。AC508-100-A 空氣例從微鏡面至首頂點約 198.5 mm；裝有 FYE 窗時從窗片外表面量約 197.1 mm（其他鏡片見距離總表）。鏡座面用直角尺對齊、垂直投影軸。iris 貼鏡片放。</dd>
+<dt>iris 對心</dt><dd>iris 先收到約 Ø5，全白，白卡放在 iris 後面：亮光要在孔中央、上下左右對稱。不對稱就平移 iris。對好後開到 Ø12。</dd>
+<dt>檢查避讓</dt><dd>LED 外殼和鏡座、iris 座之間至少 10 mm；照明光沒有被鏡座擋到。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s5" id="s5"><label for="s5">投影鏡、iris 就位，iris 對心、開 Ø12</label></li></ul></div>
+
+<div class="step"><header><span class="no">6</span><h3>A 對焦、量倍率、照明對心</h3></header>
+<dl><dt>做法</dt><dd>投「十字」或「ROI 框」。在霧面板上看，用 Z 台前後移（或移整個 A 座），找十字最清楚的位置（眼睛先粗調，步驟 7 接上相機後再細調）。換投「雙線」（相距 200 個微鏡），量間距 L。</dd>
+<dt>數值</dt><dd>1× 時 L＝1.512 mm。M<sub>P</sub>＝L÷1.512。核對目前倍率下 ROI 尺寸與靶面條紋；要更接近 1，移鏡片：M&gt;1 時鏡片離 DMD 遠一點，M&lt;1 時近一點，每次都重新對焦。</dd>
+<dt>照明對心</dt><dd>在全 ON 的霧面靶上核對中央與四角。若一角暗，先查晶片面的覆蓋，再查投影入口有無截光；保留已對好的投影軸。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s6" id="s6"><label for="s6">對焦、L 與 M<sub>P</sub> 記下、圖樣區中央與四角已檢查</label></li></ul></div>
+
+<div class="step"><header><span class="no">7</span><h3>架相機臂</h3></header>
+<dl><dt>做法</dt><dd>在 −30° 線上把 TTL 的 ∞ 端朝靶，中心高 H。先以後側 WD 基準到相機法蘭約 233 mm 粗擺，支撐鏡筒與相機。沿接收軸移整組到靶面清楚，量下靶心到入口端的實距。</dd>
+<dt>相機設定</dt><dd>pylon：關自動曝光、關自動增益、增益 0、Gamma 1（關閉）、像素格式 Mono12、曝光先 16.67 ms。</dd>
+<dt>對焦</dt><dd>整組沿 30° 軸滑動（±50），找十字最清楚；再看 ROI 框四角。投影端用相機畫面細調 Z：投第 11 節的「對焦條 16 px」，找條紋亮暗差最大的位置（iris Ø12–16 時，比這更細的圖對比會掉，不適合拿來判斷投影對焦）。</dd>
+<dt>正確</dt><dd>十字在畫面中央；1.8 mm 的 ROI 框約 548（水平）×632（垂直）像素；拍刻度板，垂直方向約 351 px/mm、水平約 304 px/mm<span class="tagk k-der">推導</span>。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s7" id="s7"><label for="s7">相機對準、對焦、量 px/mm</label></li></ul></div>
+
+<div class="step"><header><span class="no">8</span><h3>擋 OFF 光與窗片反光</h3></header>
+<dl><dt>OFF 光</dt><dd>圖示同高擺法下，名目主反射在桌面投影上向 LED 的對側偏 48°。例：往樣品方向 100 mm 時，側向偏約 111 mm，中心高仍是 H。低電流下用白卡找實際落點，再在該處放消光擋板。</dd>
+<dt>窗片反光</dt><dd>窗片與晶片平行時，名目反光向 LED 對側偏 24°，在往樣品方向 100 mm 處側向約 44.5 mm、中心高 H。以全 ON／OFF 都可見的反光及白卡定位，遮擋後再確認照明與 ON 光沒有被擋。</dd>
+<dt>檢查</dt><dd>固定環境光、曝光與增益。相機拍「LED 關」（暗場）與「LED 開＋全黑」：同一 ROI 比較（OFF−背景）／（ON−背景），先確認 ON 未飽和且高於背景，台架參考值 ≤3%<span class="tagk k-rec">建議</span>。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s8" id="s8"><label for="s8">黑卡放好；全黑／全白比記下</label></li></ul></div>
+
+<div class="step"><header><span class="no">9</span><h3>照明均勻度：在真正要用的地方量光斑</h3></header>
+<dl><dt>做法</dt><dd>投全白，相機拍霧面板，最亮處 ≤ 滿刻度 80%（Mono12 約 3270 DN），扣暗場。在 ROI（中央 1.8 mm）內找最暗與最亮。</dd>
+<dt>正確</dt><dd>ROI 內 最暗÷最亮 ≥ 0.9<span class="tagk k-rec">建議</span>；整個亮矩形的亮度中心靠近 ROI 中心。</dd>
+<dt>為什麼這樣量</dt><dd>白卡上的光斑只能告訴你光大概在哪；相移要的是 A 上 ROI 內夠亮、夠平。固定線性相機設定，此處讀到投影、靶面反射與接收臂共同形成的影像亮度。</dd></dl>
+<ul class="chk"><li><input type="checkbox" data-k="s9" id="s9"><label for="s9">ROI 均勻度記下</label></li></ul></div>
+
+<div class="step"><header><span class="no">10</span><h3>鎖定、拍照、記錄</h3></header>
+<p>所有底座、鏡座鎖緊；每段距離寫進紀錄表（含基準面）；整台、每段各拍一張有尺的照片；匯出紀錄表。</p>
+<ul class="chk"><li><input type="checkbox" data-k="s10" id="s10"><label for="s10">紀錄表匯出、照片存好</label></li></ul></div>
+</section>
+
+<section class="card" id="spot"><h2>6　光斑怎麼量、邊緣要量到哪裡</h2>
+<p>LED 光斑沒有銳利的邊：中間平、往外慢慢變暗（磨砂面、晶粒大小、鏡片口徑一起造成）。所以「光斑多大」一定要說<b>在亮度掉到峰值幾 % 的地方量</b>。</p>
+<dl class="gl">
+<dt>W90</dt><dd>同一剖線上，主峰兩側 90% 交點之間的全寬。整個 ROI 的均勻度另用二維影像檢查。</dd>
+<dt>W50（半高全寬）</dt><dd>最常用、最穩定的「光斑核心大小」。</dd>
+<dt>W13.5（1/e²）</dt><dd>雷射常用的光束直徑定義。</dd>
+<dt>W10</dt><dd>外圍；看有沒有被鏡框截到。</dd>
+<dt>肉眼看到的邊</dt><dd>可見邊界會隨環境光、曝光和眼睛適應而變，不能重複，只能粗估。</dd>
+</dl>
+<div class="widget">
+<div><canvas id="spot-canvas" width="640" height="300" aria-label="光斑剖面與讀邊示意"></canvas></div>
+<div>
+<div class="controls"><label>光斑形狀 <select id="spot-shape"><option value="led">LED＋磨砂（平頂軟邊）</option><option value="gauss">高斯（雷射）</option></select></label></div>
+<div class="controls" id="spot-thr" role="group" aria-label="讀邊門檻"><span>讀邊門檻</span><button data-t="0.9">90%</button><button data-t="0.5" aria-pressed="true">50%</button><button data-t="0.135">13.5%</button><button data-t="0.1">10%</button><button data-t="0.03">3%（示例）</button></div>
+<div class="controls"><label for="spot-exp">相機曝光</label><input id="spot-exp" type="range" min="0.5" max="4" step="0.1" value="0.8"><output id="spot-exp-out" for="spot-exp"></output></div>
+<div class="readout" id="spot-readout" aria-live="polite"></div>
+</div></div>
+<h3>怎麼量</h3>
+<ol>
+<li><b>位置與粗大小（白卡）：</b>白卡正對光束，鋼尺放在卡面同一平面，手機從正面拍。手機照片不是線性的（自動曝光、Gamma、HDR），只能量位置和大概的邊，不能讀 50%。</li>
+<li><b>亮度剖面（線性相機）：</b>Basler 用 Mono12、Gamma 1、關自動，最亮處 ≤80% 滿刻度；拍同一位置的「LED 關」當暗場相減；在 pylon 或 Fiji（ImageJ 的「Plot Profile」）沿光斑中心拉橫、直兩條線，讀 50%、10% 的兩個交點距離，用同一張照片裡的刻度換成 mm。</li>
+<li><b>最重要的量法（第 5 節步驟 9）：</b>投全白，直接用相機看 A 上 ROI 內的亮度是否平坦。</li>
+</ol>
+<div class="note">常見錯誤：（1）過曝：頂端被削平，50% 點往外跑，W50 被高估（上面滑桿拉到 1 以上看看）。（2）斜拍：讓相機正對卡面以使用兩點尺標；斜拍時用同面矩形四角校正透視。（3）沒扣背景：環境光讓 10% 的邊看起來更寬。（4）光斑有多個峰：每個峰各自記。</div>
+<p>在線性、未飽和、各相曝光固定的單一路徑模型中，靜態的亮度比例不改變理想相位。暗區訊號較少，若條紋調變與平均亮度同比降低，估計相位的雜訊較大：光子雜訊為主時，亮度 80% 的地方相位雜訊約多 12%（讀出雜訊為主時約多 25%）<span class="tagk k-der">推導</span>。</p>
+</section>
+
+<section class="card" id="collimation"><h2>7　怎麼知道光準直了</h2>
+<p>準直指同一發光點射出的光經透鏡後接近平行。若整個 1.5 mm 晶粒位在焦距 20.1 mm 的理想鏡前焦面，各點對應的出射方向仍不同，沿一邊的幾何半角約 2.1°。下圖畫理想包絡；白卡 W50、W10 各自由實測剖線決定。</p>
+<div class="widget">
+<div><canvas id="col-canvas" width="640" height="320" aria-label="光斑全寬對距離的曲線"></canvas></div>
+<div>
+<div class="controls"><label for="col-d">晶粒離焦點 Δ</label><input id="col-d" type="range" min="-1" max="2" step="0.1" value="0"><output id="col-d-out" for="col-d"></output></div>
+<div class="controls"><label>磨砂擴散 <select id="col-diff"><option value="0" selected>不計</option><option value="3">±3°（假設）</option><option value="6">±6°（假設）</option></select></label></div>
+<div class="readout" id="col-readout" aria-live="polite"></div>
+</div></div>
+<h3>判斷方法</h3>
+<ol>
+<li><b>先查對心。</b>鎖定 LED、電流、相機曝光與卡的方向。從出口量 30、70、110 mm，依次把卡心放在預定照明軸上。斑心一路偏向同側時，先查指向與鏡框遮擋。</li>
+<li><b>再查束寬。</b>每站重放三次，分別比 W50、H50 與淡邊。三站之間的變化小於重放差，只能說這段量不出明顯擴縮。先縮再展可能跨過束腰。遠處加一站可放大差異；單站最小斑可能只是聚焦。</li>
+<li><b>調 ACL。</b>保留原位，鬆鎖環、小轉 SM1V05 一次，重做三站。鎖回後驗晶片面圖樣四角、全 ON 光進入口及靶上粗條紋。要獨立驗準直，可用已知正透鏡，檢查窄小發光區形成的像是否落在其已知後焦面。</li>
+</ol>
+<div class="note ok">直照是否夠用，要看晶片四角、ON 光進鏡與靶面條紋。對心與 ACL 重調後仍缺角或溢光，才用同電流、曝光、圖樣試 L1／L2。兩片焦距與原組間距需在現場辨認。</div>
+</section>
+
+<section class="card" id="power"><h2>8　要不要功率計？光強度要不要量？</h2>
+<p><b>第一次架設不需要功率計。</b>相移需要的是「ROI 裡夠亮、夠平、拍攝期間不變」，這三件事用相機量更直接。</p>
+<div class="scroll"><table class="t">
+<tr><th>要知道什麼</th><th>為什麼</th><th>不用功率計的做法</th><th>必要性</th></tr>
+<tr><td>亮度夠不夠</td><td>決定曝光時間、雜訊</td><td>相機拍全白，看 DN（目標最亮 ≤80% 滿刻度）</td><td>必要（用相機）</td></tr>
+<tr><td>暖機穩定度</td><td>LED 變熱會變暗；相移之間亮度變了，相位就會偏</td><td>開機後每分鐘拍一張全白，看平均值；30 分鐘內穩定到 ≤1%/10 分鐘再開始拍<span class="tagk k-rec">建議</span></td><td>必要（用相機）</td></tr>
+<tr><td>ROI 均勻度</td><td>暗處雜訊大</td><td>步驟 9</td><td>必要（用相機）</td></tr>
+<tr><td>每段損失多少（黑筒出口／DMD 後／A 上）</td><td>找光跑去哪裡</td><td>相機看相對亮度</td><td>選用</td></tr>
+<tr><td>出口功率（跨天比較）</td><td>記錄光源狀態</td><td>記 DC40 電流＋相機全白 DN</td><td>選用</td></tr>
+</table></div>
+<div class="note safe">使用功率計時，依探頭的波段、容許功率及功率密度選檔與衰減。光斑超過感光面時只會量到一部分，記下量測位置、口徑及波長。</div>
+</section>
+
+<section class="card" id="shoot"><h2>9　拍攝（第二天）</h2>
+<h3>開拍前</h3>
+<ul>
+<li><b>DMD 顯示。</b>先核對控制器模式。以原生 1920 × 1080、100% 顯示灰階圖。1 px 棋盤可能因光學模糊、取樣或縮放而出現均勻灰或摩爾紋。另用已知 200 px 雙線及 16 px 週期條紋量中心距，核對顯示映射與倍率。</li>
+<li><b>曝光時間：</b>首拍程式以整數畫格為候選起點。實際 DMD 灰階調變與捲簾曝光須以條帶、重拍和換相時序驗證。<code>capture.py setup-check</code> 會自動在 16.600–16.750 ms 之間掃，選水平條帶最少的週期（訊號源可能是 59.94 Hz），並量換圖延遲；之後每張換圖都等「延遲＋2 格＋50 ms」、丟掉第 1 張再累加 4 張。</li>
+<li><b>灰階線性：</b>S1 會拍 37 階均勻灰，<code>quicklook.py</code> 畫響應曲線並算反查表。首拍用 8 步相移，到第 6 階諧波都能抵消，所以不預補償也能解（KA3：gamma 2.2 下 8 步誤差約 1e-5 rad，4 步約 0.008 rad）。</li>
+<li><b>暖機：</b>LED 與 DMD 開 30 分鐘，用全白監看亮度（第 8 節）。換 LED 電流後，程式每 30 s 拍白，漂移 ≤ 1%/10 min 才繼續。</li>
+<li><b>存檔：</b>程式自動存 16-bit PNG（4 張總和）、單幀飽和遮罩、<code>frames.csv</code> 與 <code>session.json</code>，資料放在 repo 外的 <code>C:\Users\user\Documents\DMD_bench_data\</code>。不要另存 BMP／JPG。</li>
+</ul>
+<p>拍攝順序與每一步要做的事（擋黑卡、移 Z 台、換電流）程式都會提示；詳細見 <code>器材/首拍程式/README.md</code>。</p>
+<h3>霧面板</h3>
+<ol>
+<li><b>S0</b> <code>capture.py setup-check</code>：延遲、條帶掃描、曝光格數（全白最亮處 ≤ 80%）、暗場／全白／全黑、均勻度與黑/白比。</li>
+<li><b>S1</b> <code>capture.py matte</code>：暗場、全白、全黑；X 方向 4 週期 × 8 步；P32 重拍一組（看重複性）；37 階灰階響應；Y 方向 4 週期 × 8 步。</li>
+<li><b>S2</b> <code>capture.py zcal</code>：Z 標定。依序 z = −0.20、0、<b>+0.10†</b>、+0.20、<b>+0.30†</b>、+0.40、+0.60 mm，最後退到 z ≤ −0.30 再回 0 重拍（看回差與漂移）。† 是留出面，只用來評估、不參與標定。全程從 z 小的一側單向接近。每一面拍全白、全黑、X 4 週期 × 8 步。</li>
+<li>現場檢查：<code>quicklook.py</code> 各階段的 <code>report.md</code>，包括有效像素比例、重拍相位差 RMS（建議 ≤ 0.02 rad）、留出面高度誤差。</li>
+</ol>
+<h3>樣品 A</h3>
+<ol>
+<li>A 直立，背面用可撕雙面膠貼小板；夾具不能凸出 A 表面；記錄 A1 角朝哪個方向；傾斜控制在 ±1° 內。保持表面原樣。</li>
+<li>把中央 4×4 移到十字中心（ROI 框對準 4×4 外緣）。</li>
+<li><b>S3</b> <code>capture.py sample</code>：
+<ul>
+<li>各曝光的暗場（黑卡擋光）；</li>
+<li>全白曝光包圍 H（量亮點動態範圍）；</li>
+<li>曝光梯 L1–L3（4 格／1 格／1 格 × DMD 灰階 1／1／¼）的 X 4 週期 × 8 步，加 Y4 與重拍；</li>
+<li>DC40 降到 I0/32、暖機監看通過後，拍 L4–L5 與 Y4、重拍。</li>
+</ul></li>
+<li><code>quicklook.py &lt;sample&gt; --cal &lt;zcal&gt; --pick</code>：HDR 合成高度圖、遮罩原因圖、各球「球頂 p95 − 基板中位數」、球頂涵蓋率。記錄每顆球上亮點的位置、飽和範圍、哪裡幾乎沒有光。</li>
+<li>選用 <b>S4</b> <code>capture.py extra</code>：線掃描（看光傳遞與鄰球二次反射）＋整顆封裝 ROI。</li>
+</ol>
+</section>
+
+<section class="card" id="trouble"><h2>10　問題速查</h2>
+<div class="scroll"><table class="t">
+<tr><th>看到</th><th>先查</th></tr>
+<tr><td>A 上整片很暗</td><td>LED 有沒有照到 DMD；ON 角落（步驟 4）；iris 有沒有對心；鏡座有沒有擋光</td></tr>
+<tr><td>全黑時 A 上還是亮</td><td>ON／OFF 顛倒（照錯角落）；窗片反光；環境光</td></tr>
+<tr><td>十字在板上清楚，但不在相機畫面中央</td><td>轉相機臂，不要動投影端</td></tr>
+<tr><td>條紋一邊清楚、一邊糊</td><td>先用實體刻度查收像焦面與景深，再看投影條紋；研究斜收配置另查沙姆</td></tr>
+<tr><td>相機畫面有水平條帶</td><td>圖樣與捲簾列曝光重疊、灰階調變時序、環境照明閃爍</td></tr>
+<tr><td>亮度一直在變</td><td>LED 還沒暖機；環境光；電流設定</td></tr>
+<tr><td>條紋亮暗不對稱、不像正弦</td><td>灰階不線性（Gamma）；過曝</td></tr>
+<tr><td>倍率不是 1</td><td>鏡片到 DMD 不是 2f；核對雙線中心距與圖樣區四角後決定</td></tr>
+<tr><td>相機畫面全糊、怎麼調都不清楚</td><td>233.0 套筒長度；TTL 方向（∞ 端朝 A）；相機離 A 的距離差太多（±50 內找）</td></tr>
+<tr><td>金屬球上全是飽和亮點</td><td>降電流或曝光，分多檔拍；不要直視</td></tr>
+</table></div>
+</section>
+
+<section class="card" id="patterns"><h2>11　對準用圖（1920×1080 PNG，可直接下載）</h2>
+<p>灰階、像素對齊、沒有反鋸齒。用全螢幕 100% 顯示在 DMD 上。1× 時現有圖樣的 238 px 框寬約 1.799 mm，437 px 框寬約 3.304 mm。4×4 名目外緣是 1.80 mm，對位時另留邊。</p>
+<div class="patterns" id="pat-buttons" role="group" aria-label="選擇圖樣">
+<button data-p="white">全白</button><button data-p="black">全黑</button><button data-p="cross">十字</button><button data-p="roi">ROI 框（4×4／7×7）</button><button data-p="dline">雙線 200 px</button><button data-p="checker">1 px 棋盤格</button><button data-p="bars16">對焦條 16 px</button><button data-p="steps">灰階 9 階</button><button data-p="gray">均勻灰</button>
+<label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px">灰階值 <select id="pat-level"><option>0</option><option>32</option><option>64</option><option>96</option><option selected>128</option><option>160</option><option>192</option><option>224</option><option>255</option></select></label>
+</div>
+<p id="pat-name" style="font-size:13px;color:#52625b;margin:8px 0"></p>
+<canvas id="pat-preview" width="1920" height="1080" aria-label="圖樣預覽"></canvas>
+<div class="btnrow"><button class="primary" id="pat-download">下載這張 PNG</button></div>
+<p style="font-size:13px;color:#52625b">正弦條紋不在這裡：拍攝程式會即時產生並顯示（第 4、9 節）。需要 PNG 時可匯出：<code>python patterns.py &lt;資料夾&gt; --set x4</code>（或 <code>y4</code>）。</p>
+</section>
+
+<section class="card" id="record"><h2>12　紀錄表</h2>
+<p>填的內容存在這台電腦的瀏覽器裡。離開實驗室前按「匯出」存成檔案（CSV 可用 Excel 開）。</p>
+<form class="rec" id="rec-form" onsubmit="return false">
+<fieldset><legend>基本</legend>
+<label>日期時間<input data-rec="datetime" type="datetime-local"></label>
+<label>室溫（°C）<input data-rec="temp" type="number" step="0.1"></label>
+<label>記錄者<input data-rec="who" type="text"></label>
+</fieldset>
+<fieldset><legend>光源</legend>
+<label>DC40 電流上限（mA）<input data-rec="ilimit" type="number"></label>
+<label>工作電流（mA）<input data-rec="iset" type="number"></label>
+<label>暖機時間（min）<input data-rec="warm" type="number"></label>
+<label>SM1V05 位置／刻度<input data-rec="sm1v05" type="text"></label>
+<label>ON 角落（從投影鏡往 DMD 看）<select data-rec="oncorner"><option></option><option>左上</option><option>右上</option><option>左下</option><option>右下</option></select></label>
+<label>相機在投影軸哪一側<select data-rec="camside"><option></option><option>左（從 A 往 DMD 看）</option><option>右（從 A 往 DMD 看）</option></select></label>
+</fieldset>
+<fieldset><legend>投影鏡</legend>
+<label>型號／刻字<input data-rec="lens" type="text"></label>
+<label>焦距（mm）<input data-rec="lensf" type="number" step="0.1"></label>
+<label>iris 直徑（mm）<input data-rec="iris" type="number" step="0.5"></label>
+<label>iris 在鏡片哪一側、距離（mm）<input data-rec="irispos" type="text"></label>
+</fieldset>
+<fieldset><legend>距離（寫基準面）</legend>
+<label>光軸高度 H（mm）<input data-rec="H" type="number"></label>
+<label>LED 出口 → 晶片中心（mm）<input data-rec="dled" type="number" step="0.5"></label>
+<label>窗片外表面 → 鏡片第一頂點（mm）<input data-rec="ddmd" type="number" step="0.1"></label>
+<label>鏡片最後頂點 → A 表面（mm）<input data-rec="dA" type="number" step="0.1"></label>
+<label>A → TTL 入口端（mm）<input data-rec="dttl" type="number" step="0.5"></label>
+<label>TTL 相機端 → C 法蘭（mm）<input data-rec="dtube" type="number" step="0.1"></label>
+<label>相機孔卡直徑（mm）<input data-rec="camhole" type="number" step="0.5"></label>
+<label>相機臂角度（°）<input data-rec="camang" type="number" step="0.1"></label>
+</fieldset>
+<fieldset><legend>量測</legend>
+<label>雙線間距 L（mm）<input data-rec="L" id="rec-L" type="number" step="0.001"></label>
+<label>投影倍率 M<sub>P</sub>＝L÷1.512<output id="rec-MP">—</output></label>
+<label>相機 px/mm（垂直，約 351）<input data-rec="pxv" type="number" step="0.1"></label>
+<label>相機 px/mm（水平，約 304）<input data-rec="pxh" type="number" step="0.1"></label>
+<label>曝光（ms）／畫格數<input data-rec="exp" type="text"></label>
+<label>增益（dB）／黑階<input data-rec="gain" type="text"></label>
+<label>暗場平均（DN）<input data-rec="dark" type="number"></label>
+<label>全白 ROI 最暗÷最亮<input data-rec="unif" type="number" step="0.01"></label>
+<label>全黑÷全白（扣暗場）<input data-rec="offon" type="number" step="0.001"></label>
+<label>P32 條紋對比（線剖面）<input data-rec="c32" type="number" step="0.01"></label>
+<label>白卡光斑 W50（mm，位置）<input data-rec="w50" type="text"></label>
+<label>白卡光斑 W10（mm，位置）<input data-rec="w10" type="text"></label>
+</fieldset>
+<label class="wide">備註<textarea data-rec="notes" rows="4"></textarea></label>
+</form>
+<div class="btnrow"><button class="primary" id="rec-csv">匯出 CSV</button><button id="rec-json">匯出 JSON</button><button id="rec-print">列印這頁</button><button id="rec-clear">清除全部紀錄與勾選</button></div>
+</section>
+
+<section class="card" id="glossary"><h2>13　名詞小抄（光學 ABC）</h2>
+<dl class="gl">
+<dt>光軸</dt><dd>光學元件中心連成的那條直線。元件都要在軸上、正對軸。</dd>
+<dt>焦距 f</dt><dd>平行光經過鏡片後會聚的距離。從「主面」量，不是從玻璃表面量。</dd>
+<dt>主面、頂點</dt><dd>頂點是玻璃表面的中心點，可以用尺量；主面是計算用的等效位置，厚鏡片的主面可能在玻璃內或外。</dd>
+<dt>成像公式</dt><dd>1/u＋1/v＝1/f，倍率 M＝v/u。u＝v＝2f 時是 1:1（倒立、同大小）。</dd>
+<dt>NA（數值孔徑）</dt><dd>NA＝n sin α，n 是所在介質的折射率，α 是在指定物點或像點的光錐半角。縮小限制孔徑通常減少進光並增加景深，也可能使繞射模糊增加。</dd>
+<dt>iris（可變光圈）</dt><dd>限制光通過的圓孔。放在鏡片旁邊就是在限制 NA。</dd>
+<dt>準直</dt><dd>光源在鏡片焦點上，出來的光接近平行。有大小的光源（LED）只能接近，不能完全平行。</dd>
+<dt>景深</dt><dd>物體前後移動時，影像仍夠清楚的範圍。NA 越小越深。</dd>
+<dt>球差</dt><dd>鏡片邊緣的光和中央的光聚在不同位置。消色差鏡是照「一邊平行光」設計的，實際球差依處方、朝向及口徑而定。用同一條紋比較縮孔前後的亮度與線緣。</dd>
+<dt>4f、遠心</dt><dd>理想 4f 的物面在第一鏡前焦面，兩鏡共焦，像面在第二鏡後焦面。在共焦面置中設置限制光闌時，理想雙遠心中繼的主光線在物方與像方都平行於軸；離焦仍會使圖樣變糊。</dd>
+<dt>沙姆（Scheimpflug）</dt><dd>調整感測面相對接收鏡的傾斜，使近側、中心、遠側可在同一設定清楚。4×4 首拍先用刻度靶檢查共焦範圍；研究配置另依 K3_N2 的 26° 名目傾角及實測標定。</dd>
+<dt>繞射階</dt><dd>DMD 微鏡排得很規則，像光柵一樣把光分到幾個固定方向（450 nm 時相鄰差約 3.4°）。</dd>
+<dt>ON／OFF</dt><dd>DLP6500 微鏡的兩個傾角是 ±12°。沿指定對角以 24° 入射時，幾何 ON 主光線靠近晶片法線，OFF 主光線離該法線約 48°。</dd>
+<dt>捲簾快門</dt><dd>相機一列一列依序曝光。DMD 換圖時正在曝光的那些列會混到兩張圖，所以要等。</dd>
+</dl>
+</section>
+
+<section class="card" id="sources"><h2>14　數字出處與限制</h2>
+<ul>
+
+<li>投影鏡距離與 P32 對比：Claude 2026-12-09 以 Thorlabs 型錄處方（AC508-100-A、AC254-100-A、LB1676-A、LA1509-A、ACT508-250-A）在 450 nm 做近軸與實際光線追跡，幾何光學估計、移到最佳焦點，未含繞射與鏡片公差。</li>
+<li>照明光斑大小：薄鏡包絡 W≈D₀|1−zΔ/(f(f+Δ))|＋z·e/(f+Δ)，D₀ 取 20–25、e＝1.5、f＝20.1；磨砂面的擴散角原廠未給，圖中 3°、6° 只用來比較假設的散射角。</li>
+<li>光源與相機規格可查 <a href="https://www.thorlabs.co.jp/catalogpages/Obsolete/2025/M700L4.pdf#page=13">Thorlabs LED 型錄</a>及 <a href="https://docs.baslerweb.com/aca4024-29um">Basler 相機資料</a>。眼睛可能接收的輻亮度須依實際光場評估。</li>
+<li>OFF 光、窗片反光落點：依 24°／48° 方向與光軸高度推導，實際以白卡追光為準。</li>
+<li>這頁的數字都是台架初估，沒有實拍驗證；不是正式實驗、不是 Go/No-Go，也不能宣稱金屬球的高度精度。</li>
+</ul>
+</section>
+</main>
+<script src="guide.js"></script>
+</body></html>
