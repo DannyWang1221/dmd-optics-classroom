@@ -70,13 +70,30 @@
     for(const b of options.querySelectorAll('button')){
       b.setAttribute('aria-pressed',String(Number(b.dataset.incidence)===active));
     }
-    const indicators='入射 '+d.incidence.toFixed(1)+'° → ON 出射 '+fixed(d.output)+'°。'+
-      (returnsToSource?'幾何主光沿入射線折返。':'');
-    const closest='最靠近的 ('+d.order+','+d.order+') 階向 '+fixed(d.orderAngle)+'°，在白卡 '+fixed(d.orderCentre)+' mm。';
-    const inside=value=>value?'在開口內':'在開口外';
-    const collection='ON 包絡中心 '+fixed(d.centre)+' mm（'+inside(d.centreInside)+'），該階中心'+inside(d.orderInside)+'。';
-    el('result').textContent=indicators+closest+collection+' 閃耀指標 μ≈'+d.mu.toFixed(2)+'。';
-    canvas.setAttribute('aria-label',indicators+closest+collection);
+    const result=el('result');
+    const headline=document.createElement('strong');
+    headline.textContent=d.orderInside?'級次中心落在開口內':'級次中心偏出原開口';
+    result.dataset.inside=String(d.orderInside);
+    result.replaceChildren(headline);
+    const order='('+d.order+','+d.order+')';
+    const rows=[
+      ['入射 → ON 出射',d.incidence.toFixed(1)+'° → '+fixed(d.output)+'°'],
+      ['ON 包絡中心',fixed(d.centre)+' mm · '+(d.centreInside?'開口內':'開口外')],
+      [order+' 階的落點',fixed(d.orderCentre)+' mm'],
+      ['該階出射角',fixed(d.orderAngle)+'°'],
+      ['閃耀指標 μ',d.mu.toFixed(2)]
+    ];
+    for(const [name,value] of rows){
+      const line=document.createElement('span'),number=document.createElement('b');
+      number.textContent=value;
+      line.append(name,number);
+      result.append(line);
+    }
+    const note=document.createElement('small');
+    note.textContent=returnsToSource?'ON 主光沿入射路徑折返。':d.orderInside?
+      '先確認全 ON 時，白卡亮區能進入鏡孔。':'若要接這一階，需重新對準鏡頭及樣品。';
+    result.append(note);
+    canvas.setAttribute('aria-label',[headline.textContent,...rows.map(row=>row.join(' ')),note.textContent].join('。'));
   }
 
   function select(value,notify=true){

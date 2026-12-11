@@ -26,7 +26,7 @@
     const span=document.createElement('label');span.textContent=label;span.htmlFor='setting';
     const input=document.createElement('input');input.id='setting';input.type='range';input.min=min;input.max=max;input.step=stepSize;input.value=value;
     const out=document.createElement('output');out.htmlFor='setting';out.textContent=format(value);
-    input.oninput=()=>{const val=Number(input.value);update(val);out.textContent=format(val);refresh(false)};
+    input.oninput=()=>{const val=Number(input.value);update(val);out.textContent=format(val);updateSlider()};
     control.append(span,input,out);
   }
   function assemblySequence(){
@@ -58,7 +58,9 @@
     el('assembly-controls').hidden=step!==0;
     el('route-picker').hidden=step!==0;
     el('assembly-observe').hidden=true;
-    el('route-description').textContent=step===0?(c.route==='research'?'研究配置｜查看後續的名目光學設計：C6 兩組 Plössl 正投影、K3_N2 斜收。水平照明入口是擺位示意，實裝與像質待量。':'現在架台選這條｜LED＋ACL 水平直照，以單顆 100 mm 正鏡投影、TTL180-A 斜收。先對霧面靶，再試樣品 A 中央 4 排 × 4 欄、共 16 顆球。'):step===4?'沿 DMD 出光方向移白卡，比較同一個十字在方向面與像面的差別。':'中央首拍練習｜'+lessons[step].title;
+    el('route-description').textContent=step===0
+      ?(c.route==='research'?'C6 正投影 · K3_N2 斜收 · 名目設計':'LED 直照 · 100 mm 單鏡 · TTL180-A 斜收')
+      :'';
     el('views').querySelector('[data-view="orders"]').hidden=!diffractionAvailable();
     el('diffraction-view-link').hidden=!(diffractionAvailable()||step===4);
     el('views').querySelector('[data-view="chip"]').hidden=step!==0||Boolean(c.route==='research'?c.assembly==='source':c.assembly&&!diffractionAvailable());
@@ -80,8 +82,8 @@
       const stations={led:['近','中','遠'],acl:externalAclStations.map(z=>'出口後 '+z+' mm'),l1:['B 近','B 中','B 遠'],l2:['C1','C 中','C2'],projection:['像面前','名目像面','像面後']}[c.assembly];
       if(stations&&(c.assembly!=='acl'||c.external))range('白卡站位',0,2,c.cardIndex,v=>c.cardIndex=v,v=>stations[v]);
       if(c.assembly&&(diffractionAvailable()||c.assembly==='chip')&&activeView!=='orders')options('DMD',[[true,['chip','dmd'].includes(c.assembly)?'全 ON':'顯示十字'],[false,'全 OFF']],c.on,v=>c.on=v);
-      if(['first','stop','second','object'].includes(c.assembly))btn('在 C6 移白卡與光闌',()=>{Object.assign(configs[4],{layout:'c6',z:['first','stop'].includes(c.assembly)?263:526,diameter:10.7});lesson(4)},control);
-      if(c.assembly==='projection'||c.assembly==='target')btn('比較投影光路與光闌',()=>lesson(4),control);
+      if(['first','stop','second','object'].includes(c.assembly))btn('在 C6 移白卡與光闌',()=>{Object.assign(configs[4],{layout:'c6',z:['first','stop'].includes(c.assembly)?263:526,diameter:10.7});goLesson(4)},control);
+      if(c.assembly==='projection'||c.assembly==='target')btn('比較投影光路與光闌',()=>goLesson(4),control);
     }
     if(step===1){
       options('比較調整方式',[['tube','SM1V05 調鏡距'],['iris','假想光闌調開口']],c.naMode,v=>{
@@ -103,10 +105,20 @@
     if(step===6)range('觀察屏離焦',-35,35,c.value,v=>c.value=v,v=>(v>0?'+':'')+v+' 示意單位');
     if(step===7)options('固定一相',[[0,'0°'],[1,'90°'],[2,'180°'],[3,'270°']],c.phase,v=>c.phase=v);
   }
+  // Coalesce slider input so each animation frame builds at most one new scene.
+  let pendingUpdate=0;
+  function updateSlider(){
+    if(pendingUpdate)return;
+    pendingUpdate=requestAnimationFrame(()=>{
+      pendingUpdate=0;
+      if(!walk?.active&&!workspace.hidden)refresh(false);
+    });
+  }
   function refresh(reset){
+    if(pendingUpdate){cancelAnimationFrame(pendingUpdate);pendingUpdate=0;}
     const c=configs[step];
     const legend=document.querySelector('.legend'),keys=legend.querySelectorAll('span');
-    const colors=['#4fdd9d','#4ba9ff','#edb052'];
+    const colors=['#079975','#2675e4','#cc7415'];
     const captions=['照明','投影','收像'];
     if(step===4){
       colors.splice(0,3,'#70c6ff','#e4b7fa','#ff9561');
@@ -138,14 +150,17 @@
     const angle=step===3?window.dmdAngleLab.current():null;
     const sceneConfig=step===2?{assembly:'acl',route:'bench',on:true,external:false,cardDistance:c.value,cardTilt:c.cardTilt}:angle?{...c,angleComparison:angle}:c;
     el('spot-reader').hidden=el('direct-card-guide').hidden=!measure;
+    el('measure-links').hidden=!measure;
     if(measure!==measuringCard){measuringCard=measure;motion()}
     if(step===0||step===2)window.assemblyGuide.observe(sceneConfig);
     if(measure){
       const current=directCard(sceneConfig);
+      if(!control.contains(stationPicker))control.append(stationPicker);
       if(current.z===directDistance)window.cardCoverage.pose(current.tilted);
       window.cardPhoto.selectStation(directStations.findIndex(s=>current.z===s.z && current.tilted===Boolean(s.tilted)));
       for(const [i,row] of Array.from(el('direct-card-stations').rows).entries()){
         const s=directStations[i],active=current.z===s.z&&current.tilted===Boolean(s.tilted);
+        stationPicker.querySelectorAll('button')[i].setAttribute('aria-pressed',String(active));
         row.classList.toggle('active',active);row.querySelector('button').setAttribute('aria-pressed',String(active));
       }
     }
@@ -220,6 +235,11 @@
       h.textContent=title;p.textContent=copy;row.append(h,p);el('instructions').append(row);
     }
   }
+  function goLesson(i){
+    const hash='#lesson-'+(i+1);
+    if(location.hash===hash)openLinkedLesson(hash);
+    else location.hash=hash;
+  }
   function lesson(i){
     if(walk?.active){
       walk.close();document.body.classList.remove('walk-active');
@@ -237,18 +257,18 @@
   }
   function motion(){
     const active=measuringCard?cardPlaying:playing;
-    el('motion').textContent=active?'暫停光線示意':'播放光線示意';
+    el('motion').textContent=active?'暫停光線':'播放光線';
     el('motion').setAttribute('aria-pressed',String(active));bench?.setMoving(active);
   }
-  lessons.forEach((l,k)=>{const b=btn('',()=>lesson(k),el('chapters'));const n=document.createElement('span');n.textContent=String(k+1).padStart(2,'0');b.append(n,l.title);el('dots').append(document.createElement('i'))});
-  el('prev').onclick=()=>lesson(Math.max(0,step-1));el('next').onclick=()=>lesson((step+1)%8);
+  lessons.forEach((l,k)=>{const b=btn('',()=>goLesson(k),el('chapters'));const n=document.createElement('span');n.textContent=String(k+1).padStart(2,'0');b.append(n,l.title);el('dots').append(document.createElement('i'))});
+  el('prev').onclick=()=>goLesson(Math.max(0,step-1));el('next').onclick=()=>goLesson((step+1)%8);
   lessons.forEach((l,i)=>el('lesson-menu').add(new Option((i+1)+'　'+l.title,i)));
   el('lesson-menu').add(new Option('七步 3D 架設導覽','walk'));
-  el('lesson-menu').onchange=e=>{if(e.target.value==='walk')location.hash='walk-1';else lesson(Number(e.target.value));};
+  el('lesson-menu').onchange=e=>{if(e.target.value==='walk')location.hash='walk-1';else goLesson(Number(e.target.value));};
   el('assembly-step').onchange=e=>setAssembly(e.target.value==='overview'?undefined:e.target.value);
   el('route-picker').onclick=e=>{
     const route=e.target.dataset.route;if(!route||configs[0].route===route)return;
-    configs[0].route=route;setAssembly(assemblySequence()[0].id);
+    location.hash=route==='research'?'research-assembly':'bench-assembly';
   };
   el('assembly-start').onclick=()=>setAssembly(assemblySequence()[0].id);
   el('assembly-overview').onclick=()=>setAssembly(undefined);
@@ -257,7 +277,12 @@
   el('motion').onclick=()=>{if(measuringCard)cardPlaying=!cardPlaying;else playing=!playing;motion()};el('views').onclick=e=>{if(e.target.dataset.view)setView(e.target.dataset.view)};
   el('reset').onclick=()=>setView('iso');el('plus').onclick=()=>bench?.scale(1.18);el('minus').onclick=()=>bench?.scale(1/1.18);
   function layers(){bench?.layers(el('labels').checked,el('dims').checked)}el('labels').onchange=layers;el('dims').onchange=layers;
-  window.benchProjection.bind(configs[4],()=>refresh(false));
+  window.benchProjection.bind(configs[4],updateSlider);
+  const stationPicker=document.createElement('div');
+  stationPicker.className='station-picker';
+  const stationTitle=document.createElement('b');
+  stationTitle.textContent='移到站位';
+  stationPicker.append(stationTitle);
   for(const [i,s] of directStations.entries()){
     const row=el('direct-card-stations').insertRow();
     const cell=row.insertCell();
@@ -266,71 +291,157 @@
       else configs[0].cardIndex=i;
       refresh(false);
     },cell);
+    btn(s.z+' mm'+(s.tilted?' · 轉 24°':''),()=>b.click(),stationPicker);
     b.setAttribute('aria-label',s.name+'，出口後 '+s.z+' mm，'+directCard({cardIndex:i}).plane);
     const estimate=document.createElement('small');estimate.textContent=directCard({cardIndex:i}).size;cell.append(estimate);
     window.whiteCardLab.addRow(row,i);
   }
   window.whiteCardLab.update();
-  walk=window.mountWalkLab((cfg,title,reset)=>{
+  const workspace=el('projection-lab');
+  const menus=document.querySelectorAll('.dropdown');
+  const expandButton=el('expand-model');
+  function expandModel(expanded){
+    document.body.classList.toggle('expanded',expanded);
+    const title=expanded?'還原檢視':'放大檢視';
+    expandButton.setAttribute('aria-pressed',String(expanded));
+    expandButton.title=title;
+    expandButton.setAttribute('aria-label',title);
+    for(const sibling of document.querySelectorAll('.site-head, main > :not(.workspace), .workspace > aside')){
+      sibling.inert=expanded;
+    }
+    expandButton.focus({preventScroll:true});
+  }
+  expandButton.onclick=()=>expandModel(!document.body.classList.contains('expanded'));
+  function closeMenus(except){
+    for(const menu of menus)if(menu!==except)menu.open=false;
+  }
+  document.addEventListener('click',event=>{
+    const item=event.target.closest('a,button');
+    const menu=event.target.closest('.dropdown');
+    closeMenus(item?null:menu);
+    if(menu&&item)menu.querySelector('summary').focus({preventScroll:true});
+    if(item?.hash && item.hash===location.hash && item.pathname===location.pathname){
+      event.preventDefault();
+      openLinkedLesson(item.hash);
+    }
+  });
+  document.addEventListener('focusin',event=>closeMenus(event.target.closest('.dropdown')));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      document.querySelector('.dropdown[open] summary')?.focus();
+      closeMenus();
+      if(document.body.classList.contains('expanded'))expandModel(false);
+      return;
+    }
+    if(workspace.hidden||!walk.active||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||
+      event.target.closest('input,select,textarea,summary,[contenteditable],#stage,.dropdown'))return;
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault();
+      el(event.key==='ArrowRight'?'walk-next':'walk-prev').click();
+    }
+  });
+  walk=window.mountWalkLab((cfg,title,reset,index)=>{
     el('sceneTitle').textContent=title;
+    const keys=document.querySelectorAll('.legend span');
+    const colors=['#079975','#2675e4','#cc7415'];
+    keys.forEach((key,i)=>{
+      const firstStep=[0,3,5][i];
+      key.hidden=(index!==0&&index<firstStep)||(index===3&&!cfg.on&&i===1);
+      key.firstElementChild.style.background=colors[i];
+      key.lastChild.textContent=['照明','投影','收像'][i];
+    });
+    el('motion').hidden=!!(cfg.walkAxes||cfg.walkCard);
+    el('dims').parentElement.hidden=!!cfg.walkAxes;
     bench?.configure(0,cfg,false);
     if(reset)setView(cfg.walkAxes?'top':'iso');
   });
-  const linkedLessons={'#projection-lab':4,'#illumination-lab':1,'#direct-card':2,'#card-photo':2,'#bench-assembly':0,'#research-assembly':0,'#dmd-orders':3,'#dmd-angle-3d':3};
+  const linkedLessons={'#projection-lab':4,'#illumination-lab':1,'#direct-card':2,'#manual-spot':2,'#card-coverage':2,'#card-photo':2,'#bench-assembly':0,'#research-assembly':0,'#dmd-orders':3,'#dmd-angle-3d':3};
+  const toolSections={
+    '#horizontal-layout':'horizontal-layout',
+    '#dmd-diffraction':'dmd-diffraction','#dmd-a1':'dmd-diffraction','#dmd-angle-comparison':'dmd-diffraction',
+    '#inspection':'inspection','#projection-compare':'inspection','#projection-guide':'inspection'
+  };
+  function showPage(mode,section){
+    if(document.body.classList.contains('expanded'))expandModel(false);
+    document.body.dataset.mode=mode;
+    for(const link of document.querySelectorAll('[data-mode]')){
+      const active=link.dataset.mode===mode;
+      (link.querySelector('summary')||link).toggleAttribute('data-active',active);
+    }
+    workspace.hidden=!!section;
+    for(const id of new Set(Object.values(toolSections)))el(id).hidden=id!==section;
+    el('guide-progress').hidden=mode!=='walk';
+    document.querySelector('.course-bar').hidden=!!section||mode==='walk';
+    if(mode!=='walk'){
+      el('motion').hidden=false;
+      el('dims').parentElement.hidden=false;
+    }
+  }
+  function resetPosition(hash){
+    const target=['#manual-spot','#card-coverage','#card-photo','#dmd-a1','#projection-compare','#projection-guide'].includes(hash)?el(hash.slice(1)):null;
+    if(hash.startsWith('#projection-'))el('projection-compare').open=!!target;
+    if(target)target.scrollIntoView({block:'start'});
+    else window.scrollTo({top:0,behavior:'instant'});
+    const active=el('guide-progress').querySelector('[aria-current]');
+    if(active&&!el('guide-progress').hidden){
+      const rail=el('guide-progress');
+      rail.scrollTo({left:active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.offsetWidth)/2,behavior:'instant'});
+    }
+  }
   function openLinkedLesson(hash){
-    const layout=el('horizontal-layout');
-    const leavingLayout=!layout.hidden && hash!=='#horizontal-layout';
-    layout.hidden=hash!=='#horizontal-layout';
-    if(!layout.hidden){
-      layout.focus({preventScroll:true});
-      layout.scrollIntoView({block:'start'});
+    const section=toolSections[hash];
+    if(section){
+      showPage('tools',section);
+      resetPosition(hash);
       return;
     }
-    if(hash==='#dmd-diffraction'||hash==='#dmd-a1'||hash==='#dmd-angle-comparison')return;
+    const selected=/^#lesson-([1-8])$/.exec(hash);
     const match=/^#walk-([1-7])$/.exec(hash);
-    if(match){
-      const entering=!walk.active;
-      if(entering){
-        priorDims=el('dims').checked;el('dims').checked=true;layers();
+    if(match||(!selected&&linkedLessons[hash]===undefined)){
+      const fromPlan=!el('horizontal-layout').hidden;
+      showPage('walk');
+      if(!walk.active){
+        priorDims=el('dims').checked;el('dims').checked=false;layers();
         measuringCard=false;motion();el('lesson-menu').value='walk';document.body.classList.add('walk-active');
       }
-      const guideStep=Number(match[1]);
+      const guideStep=Number(match?.[1]||1);
       walk.open(guideStep-1);
-      if(leavingLayout){
-        if(guideStep===2||guideStep===3)setView('top');
-        el('stage').focus({preventScroll:true});
-      }
-      if(entering||leavingLayout||matchMedia('(max-width:700px)').matches)el('illumination-lab').scrollIntoView({block:'start'});
+      if(fromPlan&&(guideStep===2||guideStep===3))setView('top');
+      resetPosition(hash);
       return;
     }
-    if(hash==='#research-assembly'||hash==='#bench-assembly'){
+    const assembly=hash==='#research-assembly'||hash==='#bench-assembly';
+    if(assembly){
       configs[0].route=hash==='#research-assembly'?'research':'bench';
       configs[0].assembly=assemblySequence()[0].id;configs[0].on=true;configs[0].cardIndex=0;
+    }else if(selected?.[1]==='1'){
+      configs[0].route='bench';configs[0].assembly=undefined;
     }
-    if(linkedLessons[hash]!==undefined)lesson(linkedLessons[hash]);
-    else if(walk.active)lesson(step);
-    if(hash==='#dmd-orders'||hash==='#dmd-angle-3d'){
-      setView(hash==='#dmd-orders'?'orders':'top');
-      el('illumination-lab').scrollIntoView({block:'start'});
-    }
+    showPage(assembly?'assembly':selected?'lessons':'tools');
+    lesson(selected?Number(selected[1])-1:linkedLessons[hash]);
+    if(hash==='#dmd-orders'||hash==='#dmd-angle-3d')setView(hash==='#dmd-orders'?'orders':'top');
+    resetPosition(hash);
   }
   window.addEventListener('dmd-angle-change',()=>{
     if(step===3&&!walk.active){toolsForStep();refresh(false);}
   });
-  document.querySelector('a[href="#projection-lab"]').addEventListener('click',()=>openLinkedLesson('#projection-lab'));
-  document.querySelector('a[href="#direct-card"]').addEventListener('click',()=>{if(step!==2)openLinkedLesson('#direct-card')});
   window.addEventListener('hashchange',()=>openLinkedLesson(location.hash));
-  if(linkedLessons[location.hash]===undefined)lesson(0);
-  openLinkedLesson(location.hash);
-  motion();layers();
-  const mobile=matchMedia('(max-width:700px)');
+
+  const mobile=matchMedia('(max-width:900px)');
   function placeObservation(){
     const fig=el('assembly-observe');
     if(mobile.matches)el('hint').before(fig);else el('instructions').before(fig);
-    fig.after(el('manual-spot-home'),el('coverage-home'),el('direct-card-guide'));
+    el('measurements').append(el('manual-spot-home'),el('coverage-home'),el('direct-card-guide'));
   }
-  placeObservation();mobile.addEventListener('change',placeObservation);
+  placeObservation();
+  openLinkedLesson(location.hash);
+  motion();layers();
+  mobile.addEventListener('change',placeObservation);
   window.mountBenchInspection((id,settings)=>{
+    const inLesson=id==='dmd'||id==='camera';
+    const dest=inLesson?(id==='dmd'?'#lesson-3':'#lesson-6'):'#bench-assembly';
+    history.pushState(null,'',dest);
+    showPage(inLesson?'lessons':'assembly');
     if(id==='dmd'){
       configs[2].value=directDistance;configs[2].cardTilt=true;lesson(2);setView('side');
     }else if(id==='camera'){
@@ -345,6 +456,6 @@
       if(id==='l1')configs[0].cardIndex=settings.waist;
       toolsForStep();refresh(false);setView(id==='orders'?'orders':id==='dmd'?'chip':'side');
     }
-    el('stage').scrollIntoView({block:'center'});
+    resetPosition(dest);
   });
 })();

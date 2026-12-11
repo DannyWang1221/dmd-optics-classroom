@@ -1,25 +1,25 @@
 /* 首拍架設手冊專用樣式；基本字型與配色沿用 classroom.css。 */
 .guide main{max-width:1180px}
-.guide .lead{color:#4d5f58;line-height:1.75;max-width:880px}
+.guide .lead{color:#50627b;line-height:1.75;max-width:880px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.pill{font-size:12px;border:1px solid #c6d2c3;border-radius:999px;padding:3px 10px;background:#fbfbf6;color:#3d564d}
-.pill.warn{border-color:#e0b36a;background:#fff6e2;color:#6b4a12}
+.pill{font-size:12px;border:1px solid #c6d2c3;border-radius:999px;padding:3px 10px;background:#ffffff;color:#3d564d}
+.pill.warn{border-color:#e0b36a;background:#f3f7fd;color:#6b4a12}
 .tagk{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin:0 2px;vertical-align:1px;border:1px solid}
 .k-spec{color:#2f5f8a;border-color:#9dbbd8;background:#eef5fb}
-.k-der{color:#3d6b4f;border-color:#a9cbb3;background:#eff7f0}
-.k-try{color:#7a5a12;border-color:#e0c27f;background:#fff7e3}
+.k-der{color:#3d6b4f;border-color:#a9cbb3;background:#f3f7fd}
+.k-try{color:#7a5a12;border-color:#e0c27f;background:#f3f7fd}
 .k-meas{color:#7c3a3a;border-color:#dcaaaa;background:#fcf0f0}
 .k-rec{color:#5a4a86;border-color:#c3b8e3;background:#f4f1fc}
-.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 6px;padding:12px 14px;border:1px solid #d4dbd0;border-radius:10px;background:#fffefa;font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 6px;padding:12px 14px;border:1px solid #d5e0ee;border-radius:10px;background:#ffffff;font-size:14px}
 .toc a{text-decoration:none;font-weight:650}
-.card{border:1px solid #c8d1c5;border-radius:14px;background:#fffefa;padding:20px 22px;margin-top:22px;scroll-margin-top:10px}
+.card{border:1px solid #d5e0ee;border-radius:14px;background:#ffffff;padding:20px 22px;margin-top:22px;scroll-margin-top:10px}
 .card h2{font-size:22px;margin:0 0 10px;letter-spacing:-.01em}
-.card h3{font-size:15px;color:#2f6249;margin:18px 0 6px}
+.card h3{font-size:15px;color:#213c5a;margin:18px 0 6px}
 .card p,.card li{line-height:1.75;font-size:14.5px}
 .card ul,.card ol{padding-left:1.3em;margin:6px 0}
-.note{border-left:4px solid #e0b36a;background:#fff8e8;padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;line-height:1.7}
-.note.safe{border-color:#d0675f;background:#fdf0ee}
-.note.ok{border-color:#6aa77f;background:#eff7f0}
+.note{border-left:4px solid #e0b36a;background:#f3f7fd;padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;line-height:1.7}
+.note.safe{border-color:#d0675f;background:#f3f7fd}
+.note.ok{border-color:#6aa77f;background:#f3f7fd}
 table.t{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
 table.t th,table.t td{border:1px solid #d6ddd2;padding:6px 8px;vertical-align:top;text-align:left;line-height:1.6}
 table.t th{background:#eef2e9;font-weight:700;color:#2b453d}
@@ -28,7 +28,7 @@ table.t td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 figure.svgfig{margin:8px 0 0}
 figure.svgfig svg{width:100%;height:auto;display:block;background:#fbfcf8;border:1px solid #dbe1d6;border-radius:10px}
 figure.svgfig figcaption{font-size:13px;color:#52625b;margin-top:6px;line-height:1.6}
-.step{border:1px solid #d4dbd0;border-radius:10px;padding:12px 14px;margin:12px 0;background:#fdfdf8}
+.step{border:1px solid #d5e0ee;border-radius:10px;padding:12px 14px;margin:12px 0;background:#fdfdf8}
 .step>header{display:flex;align-items:center;justify-content:flex-start;gap:10px;height:auto;padding:0;border:0;background:none}
 .step>header h3{margin:0;font-size:16px;color:#21463a}
 .step>header .no{font-size:12px;font-weight:800;color:#fff;background:#3c7458;border-radius:6px;padding:2px 7px}
@@ -42,26 +42,26 @@ figure.svgfig figcaption{font-size:13px;color:#52625b;margin-top:6px;line-height
 .widget{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:8px}
 .widget canvas{width:100%;height:auto;display:block;background:#142a31;border-radius:8px}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0;font-size:14px}
-.controls button,.controls select{font:inherit;font-size:13.5px;background:#f4f5ed;border:1px solid #c5cec0;border-radius:7px;padding:5px 10px}
-.controls button[aria-pressed=true]{background:#284f41;color:#fff;border-color:#284f41}
-.controls input[type=range]{accent-color:#387b59;min-width:140px;flex:1}
-.readout{font-variant-numeric:tabular-nums;font-size:14px;line-height:1.75;background:#f3f6ef;border-radius:8px;padding:10px 12px}
+.controls button,.controls select{font:inherit;font-size:13.5px;background:#f3f7fd;border:1px solid #d5e0ee;border-radius:7px;padding:5px 10px}
+.controls button[aria-pressed=true]{background:#205cda;color:#fff;border-color:#205cda}
+.controls input[type=range]{accent-color:#205cda;min-width:140px;flex:1}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;line-height:1.75;background:#f3f7fd;border-radius:8px;padding:10px 12px}
 .readout b{color:#21463a}
 .rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 16px;margin-top:8px}
 .rec label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#3a5249}
-.rec input,.rec select,.rec textarea{font:inherit;font-size:14px;padding:5px 8px;border:1px solid #c5cec0;border-radius:6px;background:#fff}
+.rec input,.rec select,.rec textarea{font:inherit;font-size:14px;padding:5px 8px;border:1px solid #d5e0ee;border-radius:6px;background:#fff}
 .rec output{font-weight:700;color:#21463a;padding:5px 0}
 .rec .wide{grid-column:1/-1}
 .rec fieldset{grid-column:1/-1;border:1px solid #d6ddd2;border-radius:10px;padding:8px 12px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px}
-.rec legend{font-weight:700;color:#2f6249;font-size:14px;padding:0 4px}
+.rec legend{font-weight:700;color:#213c5a;font-size:14px;padding:0 4px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btnrow button{font:inherit;font-size:14px;padding:7px 14px;border-radius:7px;border:1px solid #c5cec0;background:#f4f5ed}
-.btnrow button.primary{background:#254d3f;color:#fff;border-color:#254d3f}
+.btnrow button{font:inherit;font-size:14px;padding:7px 14px;border-radius:7px;border:1px solid #d5e0ee;background:#f3f7fd}
+.btnrow button.primary{background:#205cda;color:#fff;border-color:#205cda}
 .patterns{display:flex;flex-wrap:wrap;gap:8px}
-.patterns button{font:inherit;font-size:13.5px;padding:6px 10px;border-radius:7px;border:1px solid #c5cec0;background:#f4f5ed}
-#pat-preview{width:100%;max-width:480px;aspect-ratio:16/9;display:block;border:1px solid #c5cec0;border-radius:6px;background:#000;image-rendering:pixelated}
+.patterns button{font:inherit;font-size:13.5px;padding:6px 10px;border-radius:7px;border:1px solid #d5e0ee;background:#f3f7fd}
+#pat-preview{width:100%;max-width:480px;aspect-ratio:16/9;display:block;border:1px solid #d5e0ee;border-radius:6px;background:#000;image-rendering:pixelated}
 .gl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px;line-height:1.7}
-.gl dt{font-weight:700;color:#2f6249}
+.gl dt{font-weight:700;color:#213c5a}
 .gl dd{margin:0}
 @media(max-width:820px){.widget{grid-template-columns:1fr}.step dl{grid-template-columns:1fr}.step dt{margin-top:4px}.gl{grid-template-columns:1fr}}
 @media print{header,.toc,.btnrow,.controls,.widget canvas,#pat-preview,.patterns{display:none!important}.card{break-inside:avoid-page;border-color:#999}.guide main{padding:0}body{background:#fff}}

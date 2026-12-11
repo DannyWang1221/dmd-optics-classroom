@@ -7,32 +7,33 @@ window.mountWalkLab = function mountWalkLab(showScene) {
   const panel=by('panel'), image=by('image'), cards=by('cards');
   const stations=window.assemblyGuide.directStations;
   const steps=[
-    ['標靶心，定三條軸','關光。先放直立霧面靶，以靶心作原點。用膠帶和近、遠兩個中心記號標出各軸。',
-     '桌面 → 靶心量高度 H。LED 出口、晶片中心、投影與接收鏡中心都取 H。俯視量三個角：投影 0° 與接收 −30° 從靶面法線量；照明 24° 從晶片法線量。',
-     '霧面靶上的中心記號 · 關燈示意','俯視看投影線與接收線交在靶心。側視看照明軸是否與桌面平行。','先按封裝 A1 找原廠指定的入射方位。晶片面保持直立，若需要就繞晶片法線轉約 45°，使沿微鏡對角的入射方向水平。'],
-    ['裝 LED 與 ACL，讀三站白卡','用 DC40 低電流點亮，固定 LED 黑筒。把白卡直立在鐵塊底座，十字中心設在高度 H。沿桌面畫好的照明線推底座，每站重放三次。',
-     '從黑筒出光端面中心沿照明軸量 30、70、110 mm，卡心放在軸上，卡面正對光束。ACL 名目焦距為 20.1 mm。準直起點是晶粒發光面靠近前焦面，轉 SM1V05 調晶粒與 ACL 的間距。',
-     '三站白卡 · 相同尺度的教學例，點卡沿桌面移動','',''],
-    ['把白卡轉到晶片面，檢查覆蓋','先量正對卡，再在 110 mm 站讓卡心留在原位、卡面保持直立。讓底座在桌上轉 24°，使卡面與晶片面平行；在卡面標出中央圖樣區四角。',
-     '黑筒出光端面中心 → 卡心均為 110 mm。尺與光斑在同一平面。1× 首拍的中央圖樣區約 1.80 × 1.80 mm。',
-     '110 mm 白卡正面 · 金框為圖樣區，示意放大','切換卡的姿態。圓束以 24° 打在直立晶片面上，足跡沿水平方向約拉寬到 1.095 倍，高度不變。用實際圖樣區四角核對照明。',
-     '白卡＋尺先看四角。邊界難讀或需要可重複的 50%、10% 寬度時再拍照。先排除對心、截光和 ACL 鏡距問題，再看 ON 入口及霧面靶結果決定是否試 L1／L2。'],
-    ['換上 DMD，辨認進鏡的 ON 光','抽走晶片卡，讓晶片面維持直立、指定入射對角保持水平。保持 LED 亮，在預定投影入口用同一張白卡切換全 ON、全 OFF。',
-     '黑筒出口 → 微鏡陣列中心沿 24° 入射軸先試 110 mm。觀察卡放在預定投影鏡開口，100 mm 單鏡 1× 時位置約在晶片沿 ON 軸前方 200 mm。',
-     '預定投影入口的白卡 · 示意','保持卡位與曝光固定。ON 時看亮區有沒有進開口，OFF 時看同一開口有沒有明顯變暗。',
-     '兩態都暗先查晶片中心、入射角落與鏡框；兩態都亮先查顯示狀態、窗片反光與直漏光。'],
-    ['裝 100 mm 投影鏡，移卡找像面','讓鏡中心對準 ON 光，顯示十字。沿投影軸在像面前後移卡，找到線緣最清楚的位置，再把霧面靶放在這裡。',
-     '微鏡面 → 前主面約 200 mm；後主面 → 霧面靶約 200 mm。兩段是薄鏡 1× 初擺值。換實鏡後，從已知機械基準量並微調。',
-     '投影白卡 · 同一十字的線緣示意','像面處十字最清楚。換雙線，用靶上同面尺量線中心距；相隔 200 微鏡節距在 1× 時應為 1.512 mm。',
-     '清楚但間距不對，移鏡後重新找像面。滾轉後用十字核對投影方向，實拍再讓條紋相位梯度沿桌面投影–接收基線方向。'],
-    ['接 TTL 與相機，先看實體刻度','讓 TTL180-A 的 ∞ 端朝靶，沿 −30° 接收軸將整組對靶心。以實體刻度找焦，再比較投影線緣。',
-     '平行鏡面與感測面、目標倍率 0.65× 時，後側 WD 基準端面 → C 接口法蘭先取約 233 mm。靶心 → 前主面約 456.9 mm；靶心到鏡框的距離在對焦後量。',
-     '相機畫面 · 實體刻度與投影十字示意','中央、近側與遠側的刻度應在同一焦點可讀，再量兩方向 px/mm。',
-     '刻度清楚但投影條紋糊，回查投影焦點。刻度也只有一側清楚，查靶面方向、景深及感測面相對鏡頭的傾斜。'],
-    ['鎖定光路，用已知高度驗四相','鎖好兩臂，在霧面靶投同一組條紋。每一相等最後一列曝光完再切換，拍完重做一組。',
-     '沿樣品法線量位移：霧面靶的參考平面 Z＝0 → 同一靶面的已知 Z。每一層都看中心與四角，另留一個高度供驗證。',
-     '相機畫面 · 四張相移條紋示意','切相時亮暗帶平移，靶與相機保持固定。實拍要有可重複的亮暗起伏，且各相無飽和、無逐列條帶。',
-     '飽和先降曝光並重拍整組；條帶先查持相時序。用獨立高度驗符號、整週與殘差後，再換金屬樣品。']
+    ['定出三條光軸','先關光，立好霧面靶。用膠帶標出靶心和 DMD 中心，再沿圖中的三條線標記方向。',
+     '從桌面量到靶心，記為 H。把 LED 出口、DMD 中心與各鏡頭中心調到同一高度。',
+     '俯視對照','照明角從晶片法線量。投影與接收角從靶面法線量，兩條軸交在靶心。',
+     '切到「只看基準線」核對角度，再用側視檢查高度。依封裝 A1 辨認指定入射側，必要時繞晶片法線轉約 45°，讓入射對角水平。'],
+    ['看三站光斑，調整準直','DC40 從低電流開始。固定 LED 和 ACL，讓白卡正對光束，卡心保持在 H。點選下方白卡，比較三站。',
+     '從黑筒出口沿照明軸量 30、70、110 mm。每站重放三次。用 SM1V05 微調 LED 與 ACL 的間距，名目焦距 20.1 mm。',
+     '三站白卡 · 同尺度示例','',''],
+    ['轉動白卡，檢查四角','先量正對光束的亮斑。固定卡心，把直立白卡轉 24°，讓卡面平行於預定晶片面。',
+     '出口到卡心固定 110 mm。尺貼卡面量。1× 首拍的中央 4×4 圖樣區約 1.80 × 1.80 mm。',
+     '晶片面的光斑','正對卡的圓斑轉到晶片面後，橫寬約乘 1.095，高度相同。確認四角都在可用亮區內。',
+     '先查對心、遮擋與 ACL 鏡距，再查 ON 入口與靶面條紋。仍缺角才評估 L1、L2。邊界難辨時可用照片讀半峰寬。'],
+    ['裝上 DMD，確認 ON 光','撤下白卡，換上直立的 DMD。沿指定對角入射，在投影鏡預定位置放卡，切換全 ON 和全 OFF。',
+     '沿 24° 入射軸，黑筒出口到晶片中心先取 110 mm。沿晶片法線，往投影鏡約 200 mm 處放卡。',
+     '投影鏡入口 · 金圈為開口','保持卡位與曝光固定。全 ON 時亮區進開口，全 OFF 時同一區域明顯變暗。',
+     '兩態都暗，查入射側、晶片中心和鏡框。兩態都亮，查顯示狀態、窗片反光和漏光。'],
+    ['裝上投影鏡，找清楚的十字','讓 100 mm 投影鏡對準 ON 光。顯示十字，前後移動白卡，在線緣最清楚的位置放霧面靶。',
+     '微鏡面到前主面約 200 mm，後主面到靶面約 200 mm。這是 1× 初擺值，實鏡須換算機械基準後微調。',
+     '白卡上的十字','換成雙線，用同面尺核對倍率。兩線中心相隔 200 個微鏡節距時，1× 的線距應為 1.512 mm。',
+     '十字清楚但倍率不對，移鏡再找焦。確認投影方向，讓條紋相位梯度沿投影與接收的基線。'],
+    ['接上相機，對焦刻度','讓 TTL180-A 的 ∞ 端朝靶。鏡頭與相機一起沿 −30° 接收軸對準靶心，先看實體刻度。',
+     '0.65×、感測面與鏡頭平行時，後側 WD 基準端面至 C 接口法蘭先取 233 mm。靶心至前主面約 456.9 mm。',
+     '相機看到的刻度與十字','中央、近側、遠側刻度都要清楚。再量水平與垂直方向每毫米有多少像素。',
+     '刻度清楚、條紋糊，查投影焦點。刻度只有一側清楚，查靶面方向、景深與感測面傾斜。對焦後記下靶面到鏡框的距離。'],
+    ['鎖定光路，驗證四相','固定投影和相機，依序投四張條紋。等相機最後一列曝光完再換相，拍完重做一組。',
+     '以霧面靶為 Z＝0，沿樣品法線移到已知高度。各高度都檢查中心與四角，另留一個高度驗證。',
+     '相機看到的相移條紋','切相時只有亮暗帶平移。確認四張均無飽和、無逐列條帶，重拍可得到相同的明暗變化。',
+     '飽和就降曝光，重拍整組。條帶先查切相時序。用獨立高度檢查符號、整週和殘差後，再換金屬樣品。']
   ];
   // x is centre offset from the same card fiducial, measured across the beam.
   // Widths describe the Gaussian teaching profile at half its own peak (mm).
@@ -47,7 +48,12 @@ window.mountWalkLab = function mountWalkLab(showScene) {
      read:'假設本站重放三次的寬度範圍約 0.4 mm，站間最大寬度差只有 0.2 mm。此段無法分辨擴縮。',fix:'先保留鏡距，驗晶片四角與 ON 入口。若必須分辨更小差異，拉開站距並重放；實台要用自己的重放波動。'}
   ];
   const settings={example:0,station:0,tilted:true,on:true,focus:1,phase:0};
-  let current=-1;
+  let current=-1, axesOnly=false;
+  const axisButton=document.getElementById('axis-preview');
+  axisButton.onclick=()=>{
+    axesOnly=!axesOnly;
+    render(true);
+  };
   const signed=x=>(x>0?'+':'')+x;
   const g=image.getContext('2d'),w=image.width,h=image.height;
   function line(ctx,x,y,u,v,color,width=1){
@@ -78,6 +84,24 @@ window.mountWalkLab = function mountWalkLab(showScene) {
     items.forEach((t,i)=>sel.add(new Option(t,String(i))));sel.value=String(value);
     sel.onchange=()=>{change(Number(sel.value));render(false);by('options').querySelector('select')?.focus({preventScroll:true});};
     wrap.append(label,sel);by('options').append(wrap);
+    if(current<3)return;
+    sel.className='sr-only';
+    sel.tabIndex=-1;
+    const choices=document.createElement('div');
+    choices.className='option-buttons';
+    choices.setAttribute('role','group');
+    choices.setAttribute('aria-label',label);
+    items.forEach((text,i)=>{
+      const button=document.createElement('button');
+      button.textContent=text;
+      button.setAttribute('aria-pressed',String(i===value));
+      button.onclick=()=>{
+        change(i);render(false);
+        by('options').querySelectorAll('button')[i].focus({preventScroll:true});
+      };
+      choices.append(button);
+    });
+    by('options').append(choices);
   }
   const cardButtons=stations.slice(0,3).map((station,i)=>{
     const b=document.createElement('button'),title=document.createElement('strong'),cv=document.createElement('canvas');
@@ -90,7 +114,7 @@ window.mountWalkLab = function mountWalkLab(showScene) {
   function scene(){
     const cfg={route:'bench',roi:4,on:true,external:false,cardIndex:0};
     switch(current){
-      case 0:return {...cfg,walkAxes:true};
+      case 0:return {...cfg,walkAxes:axesOnly};
       case 1:{
         const i=settings.station,c=cases[settings.example];
         return {...cfg,walkCard:{z:stations[i].z,x:c.x[i],width:c.w[i],canvas:cardButtons[i].cv}};
@@ -102,13 +126,43 @@ window.mountWalkLab = function mountWalkLab(showScene) {
       case 6:return {...cfg,assembly:'camera',walkPhase:settings.phase,walkImage:image};
     }
   }
+  function drawAxes(){
+    // Top view. The DMD normal points right, the target normal points left.
+    const left=45, right=434, y=91;
+    const blue='#2468db', green='#047e67', amber='#ad5d0b', ink='#1c3552';
+    g.fillStyle='#f2f6fc';g.fillRect(0,0,w,h);
+    g.fillStyle='#dce6f2';
+    for(let i=10;i<w;i+=16)for(let j=10;j<h;j+=16)g.fillRect(i,j,1.5,1.5);
+    function label(str,x,y,color,size=18){
+      g.fillStyle=color;g.textAlign='center';g.font='600 '+size+'px "Microsoft JhengHei", sans-serif';g.fillText(str,x,y);
+    }
+    function arrow(x0,y0,x1,y1,color){
+      const a=Math.atan2(y1-y0,x1-x0);
+      line(g,x0,y0,x1,y1,color,3);
+      const x=x0+(x1-x0)*.55,py=y0+(y1-y0)*.55;
+      g.save();g.translate(x,py);g.rotate(a);g.fillStyle=color;
+      g.beginPath();g.moveTo(7,0);g.lineTo(-6,-6);g.lineTo(-6,6);g.closePath();g.fill();g.restore();
+    }
+    const deg=Math.PI/180;
+    arrow(left+142,y-142*Math.tan(24*deg),left,y,green);
+    arrow(left,y,right,y,blue);
+    arrow(right,y,right-130,y+130*Math.tan(30*deg),amber);
+    for(const [x,start,end,color] of [[left,-24,0,green],[right,150,180,amber]]){
+      g.beginPath();g.arc(x,y,54,start*deg,end*deg);g.strokeStyle=color;g.lineWidth=1.7;g.stroke();
+      line(g,x,y-21,x,y+21,ink,5);
+    }
+    label('LED',213,32,green);label('24°',134,81,green,19);
+    label('DMD',left,139,ink);label('投影 0°',259,78,blue,19);
+    label('靶心',right,55,ink);label('−30°',345,121,amber,19);label('相機',270,172,amber);
+  }
   function drawPreview(){
+    if(current===0){drawAxes();return;}
     const x=w/2,y=h/2;
     g.fillStyle='#152e35';g.fillRect(0,0,w,h);
-    if(current===0 || current===5){
+    if(current===5){
       g.fillStyle='#cbd7c8';g.fillRect(36,18,w-72,h-36);
       for(let j=-8;j<=8;j++)line(g,x+j*20,y+40,x+j*20,y+(j%2?30:23),'#374c47',2);
-      cross(g,x,y,42,current===0?'#384e49':'#2e6497',current===0?2:5);
+      cross(g,x,y,42,'#2e6497',5);
     }else if(current===3){
       if(settings.on)glow(g,x,y,64,52);
       g.strokeStyle='#ffc774';g.lineWidth=3;g.beginPath();g.arc(x,y,65,0,2*Math.PI);g.stroke();
@@ -124,8 +178,25 @@ window.mountWalkLab = function mountWalkLab(showScene) {
   function render(reset){
     const [title,action,measure,plane,reading,fix]=steps[current];
     by('title').textContent=title;by('action').textContent=action;by('measure').textContent=measure;
-    by('plane').textContent=plane;by('count').textContent='架設導覽　'+(current+1)+' / '+steps.length;
-    by('prev').disabled=current===0;by('next').textContent=current===6?'完成 · 回到自由組裝':'下一步 →';
+    by('plane').textContent=plane;by('count').textContent='步驟 '+(current+1)+' / '+steps.length;
+    by('phase').textContent=['準備','照明','照明','投影','投影','收像','校正'][current];
+    if(reset){
+      by('trouble').open=false;
+      by('form').open=false;
+    }
+    by('form').hidden=current!==1;
+    axisButton.hidden=current!==0;
+    axisButton.setAttribute('aria-pressed',String(axesOnly));
+    axisButton.querySelector('span').textContent=axesOnly?'看完整光路':'只看基準線';
+    document.getElementById('measure-label').textContent=current===0?'統一中心高度':'量測基準';
+    const progress=document.getElementById('guide-progress');
+    for(const [i,link] of Array.from(progress.children).entries()){
+      link.classList.toggle('past',i<current);
+      if(i===current)link.setAttribute('aria-current','step');
+      else link.removeAttribute('aria-current');
+      link.firstElementChild.textContent=i<current?'✓':String(i+1);
+    }
+    by('prev').disabled=current===0;by('next').textContent=current===6?'完成，前往自由組裝 →':'下一步 →';
     by('options').replaceChildren();image.hidden=current===1;cards.hidden=current!==1;
     by('observation').hidden=current===2;
     by('layout').hidden=current>2;
@@ -148,24 +219,25 @@ window.mountWalkLab = function mountWalkLab(showScene) {
         b.setAttribute('aria-pressed',String(i===settings.station));drawCard(cv,i);
         offset.textContent='斑心 '+signed(c.x[i])+' mm';width.textContent='W50 '+c.w[i]+' mm';height.textContent='H50 '+c.h[i]+' mm';
       });
-      note='虛線交點是卡心，白點是斑心；圖例示範向右偏。實台也要看斑心是否上下偏。金線長度是橫向半峰寬 W50；直向同樣量得 H50。'+c.read;adjust=c.fix;
+      note=c.read+' 虛線是卡心，白點是斑心，金線是半峰寬 W50。';adjust=c.fix;
     }else{
       if(current===3)option('DMD 狀態',['全 ON','全 OFF'],settings.on?0:1,i=>settings.on=i===0);
-      if(current===4)option('白卡位置（從 DMD 面量）',['像面前 · 367 mm','名目像面 · 400 mm','像面後 · 433 mm'],settings.focus,i=>settings.focus=i);
+      if(current===4)option('白卡位置（從 DMD 面量）',['367 mm','400 mm','433 mm'],settings.focus,i=>settings.focus=i);
       if(current===6)option('固定一相',['0°','90°','180°','270°'],settings.phase,i=>settings.phase=i);
       drawPreview();
       const selection=by('options').querySelector('select')?.selectedOptions[0].textContent;
       image.setAttribute('aria-label',plane+'。'+(selection||'')+'。'+reading);
     }
     by('reading').textContent=note;by('fix').textContent=adjust;
-    showScene(scene(),title,reset);
+    const sceneNames=[axesOnly?'光軸基準':'完整光路預覽','三站白卡','晶片覆蓋','DMD 反射','十字成像','斜收對焦','相移條紋'];
+    showScene(scene(),sceneNames[current],reset,current);
   }
   by('prev').onclick=()=>{if(current>0)location.hash='walk-'+current;};
   by('next').onclick=()=>{location.hash=current===6?'bench-assembly':'walk-'+(current+2);};
   panel.hidden=true;
   return {
     open(i){current=i;panel.hidden=false;render(true);},
-    close(){current=-1;panel.hidden=true;},
+    close(){current=-1;panel.hidden=true;axisButton.hidden=true;},
     get active(){return current>=0;}
   };
 };

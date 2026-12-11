@@ -5,15 +5,21 @@ window.makeBench = function makeBench(stage) {
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   stage.prepend(renderer.domElement);
   const scene = new T.Scene();
-  scene.background = new T.Color(0x152b33);
+  scene.background = new T.Color(0xf1f5fa);
   const camera = new T.OrthographicCamera(-400,400,300,-300,1,5000);
-  scene.add(new T.HemisphereLight(0xecfafb,0x74919a,2.25));
-  const sun = new T.DirectionalLight(0xffefd4,2.9); sun.position.set(300,700,350);scene.add(sun);
+  scene.add(new T.HemisphereLight(0xf3f8ff,0x93a5ba,1.85));
+  const sun = new T.DirectionalLight(0xfff9ef,2.45);
+  sun.position.set(-360,720,440);
+  const rim = new T.DirectionalLight(0xd7ecff,1.8);
+  rim.position.set(320,220,-490);
+  scene.add(sun,rim);
   const V=(x,y,z)=>new T.Vector3(x,y,z), up=V(0,1,0), X=V(1,0,0);
-  const rayColors=[0x7dffb3,0x70c6ff,0xffc36e];
+  const rayColors=[0x079975,0x2675e4,0xcc7415];
   const target=V(0,0,0), tags=stage.querySelector('#tags');
-  let group, routes=[], anchors=[], yaw=.22,pitch=.68,zoom=1, span=650, mode=0,age=0,view='iso';
-  let moving=true,showLabels=true,showDims=false,drag=null, raf=0, visible=true;
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let group, routes=[], anchors=[], yaw=.20,pitch=.82,zoom=1, span=650, mode=0,age=0,view='iso';
+  let moving=!reducedMotion.matches,showLabels=true,showDims=false,raf=0,visible=true;
+  let transition=null,needsDraw=false,tableView=false;
   const D=V(0,115,0),P=V(200,115,0),A=V(400,115,0);
   // X is the horizontal array normal. Rolling the chip brings its incident diagonal to -Z.
   const a=24*Math.PI/180,roll=-Math.PI/4;
@@ -27,6 +33,42 @@ window.makeBench = function makeBench(stage) {
   observationTexture.minFilter=T.LinearFilter;
   const walkTexture=new T.CanvasTexture(document.createElement('canvas'));
   walkTexture.minFilter=T.LinearFilter;
+  // Reuse the same textures as the bench is rebuilt at different stations.
+  function paintedTexture(size,paint){
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=size;
+    paint(canvas.getContext('2d'),size);
+    const map=new T.CanvasTexture(canvas);
+    map.colorSpace=T.SRGBColorSpace;
+    return map;
+  }
+  const contactMap=paintedTexture(64,(ctx,size)=>{
+    const gradient=ctx.createRadialGradient(32,32,3,32,32,32);
+    gradient.addColorStop(0,'rgba(29,48,76,.48)');
+    gradient.addColorStop(.53,'rgba(40,56,78,.30)');
+    gradient.addColorStop(1,'rgba(40,56,78,0)');
+    ctx.fillStyle=gradient;
+    ctx.fillRect(0,0,size,size);
+  });
+  const holeMap=paintedTexture(128,(ctx,size)=>{
+    ctx.fillStyle='#d9e1eb';
+    ctx.fillRect(0,0,size,size);
+    for(const [y,r,color] of [[66,12,'#f4f7fb'],[64,11,'#97a7bb'],[64,8,'#687a90']]){
+      ctx.beginPath();ctx.arc(64,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+    }
+  });
+  holeMap.wrapS=holeMap.wrapT=T.RepeatWrapping;
+  holeMap.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  const glassMap=paintedTexture(128,(ctx,size)=>{
+    const gradient=ctx.createLinearGradient(16,8,90,124);
+    gradient.addColorStop(0,'#318cac');
+    gradient.addColorStop(.37,'#7cdef1');
+    gradient.addColorStop(.42,'#e8ffff');
+    gradient.addColorStop(.54,'#98e0ef');
+    gradient.addColorStop(.98,'#448ebc');
+    ctx.fillStyle=gradient;ctx.fillRect(0,0,size,size);
+  });
+  for(const t of [projectionTexture,observationTexture,walkTexture])t.colorSpace=T.SRGBColorSpace;
   function walkScreen(canvas,p,width,height,normal,vertical){
     walkTexture.image=canvas;walkTexture.needsUpdate=true;
     const face=solid(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:walkTexture,side:T.DoubleSide}),p);
@@ -44,7 +86,7 @@ window.makeBench = function makeBench(stage) {
   }
   function material(color,opacity=1,glow=false){
     const args={color,transparent:opacity<1,opacity,depthWrite:opacity>=1,side:T.DoubleSide};
-    return glow?new T.MeshBasicMaterial(args):new T.MeshStandardMaterial({...args,roughness:.48,metalness:.22});
+    return glow?new T.MeshBasicMaterial(args):new T.MeshStandardMaterial({...args,roughness:.35,metalness:.31});
   }
   function solid(geometry,mat,pos){const m=new T.Mesh(geometry,mat);m.position.copy(pos);group.add(m);return m;}
   function box(pos,w,h,d,col,axis=null,opacity=1){
@@ -64,37 +106,69 @@ window.makeBench = function makeBench(stage) {
     m.quaternion.setFromUnitVectors(V(0,0,1),axis);return m;
   }
   function optic(pos,axis,r){
-    rod(end(pos,axis,-2),end(pos,axis,2),r,0x8bdedc,.38);
-    ring(pos,axis,r,3,0x323e43);
+    const glass=solid(new T.CircleGeometry(r,48),new T.MeshBasicMaterial({
+      map:glassMap,transparent:true,opacity:.64,side:T.DoubleSide,depthWrite:false
+    }),pos);
+    glass.quaternion.setFromUnitVectors(V(0,0,1),axis);
+    ring(pos,axis,r,3,0x29394e);
+    for(const sign of [-1,1])ring(end(pos,axis,sign*2),axis,r+.5,.7,0x8498ad);
   }
-  function tag(text,pos,dim=false){
-    const el=document.createElement('span');el.className='tag'+(dim?' dim':'');el.textContent=text;tags.append(el);anchors.push({el,pos,dim});
+  function tag(text,pos,dim=false,angle=false,shift=0){
+    const el=document.createElement('span');
+    el.className='tag'+(dim?' dim':'');el.textContent=text;
+    const leader=document.createElement('i');
+    leader.style.cssText='position:absolute;height:1px;transform-origin:left;background:#617892aa;pointer-events:none';
+    leader.hidden=true;
+    tags.append(leader,el);
+    anchors.push({el,leader,pos,dim,angle,shift});
   }
   function path(p,q,index,r=2){
-    const beam=rod(p,q,r,rayColors[index],.6,r,true);
-    const dot=solid(new T.SphereGeometry(r*2.4,12,8),material(0xffffe8,1,true),p);
+    const beam=rod(p,q,r,rayColors[index],.95,r,true);
+    const dot=solid(new T.SphereGeometry(r*2.1,12,8),material(0xffffff,1,true),p);
+    const halo=solid(new T.SphereGeometry(r*3.5,12,8),material(rayColors[index],.45,true),p);
+    dot.attach(halo);
     const start=routes.length?routes[routes.length-1].finish:0;
     routes.push({p,q,beam,dot,start,finish:start+p.distanceTo(q)});
   }
-  function stand(p){const b=V(p.x,8,p.z);box(b,43,10,38,0x52636a);rod(end(b,up,4),end(p,up,-15),4,0x9eaeb3)}
+  function contact(p){
+    const shadow=solid(new T.PlaneGeometry(87,70),new T.MeshBasicMaterial({
+      map:contactMap,transparent:true,depthWrite:false
+    }),V(p.x+3,2.52,p.z-3));
+    shadow.rotation.x=-Math.PI/2;
+  }
+  function stand(p){
+    const base=V(p.x,8,p.z);
+    contact(p);
+    box(base,43,10,38,0x394b5d);
+    box(end(base,up,5),41,1.3,36,0x64788e);
+    for(const dz of [-12,12])rod(V(p.x-14,13,p.z+dz),V(p.x-14,15,p.z+dz),2.4,0xaebed0);
+    rod(end(base,up,5),end(p,up,-15),4,0xc4d2df);
+    rod(end(base,up,5),end(base,up,45),7,0x3b5066);
+    ring(end(base,up,44),up,6.8,1.4,0x95a5b5);
+    rod(end(base,up,36),V(p.x+12,44,p.z),3,0x2e3b4e);
+  }
   function slidingCardBase(center){
     const b=V(center.x,7,center.z);
+    contact(b);
     box(b,30,10,37,0x52636a,inc);
     box(V(center.x,center.y/2,center.z),3,center.y-34,12,0x85969b,inc);
   }
   function slideGuide(exit,span){
     const p=V(exit.x,2.7,exit.z);
-    line([p,end(p,inc,-span)],0x7dffb3,.85);
+    line([p,end(p,inc,-span)],rayColors[0],.85);
     for(const {z} of window.assemblyGuide.directStations.slice(0,3)){
       const step=end(p,inc,-z),side=up.clone().cross(inc);
-      line([end(step,side,-6),end(step,side,6)],0xffd180);
+      line([end(step,side,-6),end(step,side,6)],rayColors[2]);
     }
   }
-  function table(){
-    box(V(75,-4,122),845,12,578,0x40535a);
-    const verts=[];for(let x=-325;x<=475;x+=25)for(let z=-150;z<=400;z+=25)verts.push(x,2.3,z);
-    const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(verts,3));
-    group.add(new T.Points(geo,new T.PointsMaterial({color:0x102329,size:3.1})));
+  function table(x=75,z=122,width=845,depth=578){
+    box(V(x,-4,z),width,12,depth,0x91a4b9);
+    box(V(x,-8,z),width+1,3,depth+1,0x526780);
+    holeMap.repeat.set(width/25,depth/25);
+    holeMap.offset.set(.5-width/50+x/25,.5-depth/50-z/25);
+    const surface=solid(new T.PlaneGeometry(width,depth),
+      new T.MeshBasicMaterial({map:holeMap}),V(x,2.1,z));
+    surface.rotation.x=-Math.PI/2;
   }
   function head(led,inc,hasAcl=true){
     if(hasAcl)rod(led,end(led,inc,33),15,0x232f37);
@@ -102,14 +176,22 @@ window.makeBench = function makeBench(stage) {
       rod(end(led,inc,25),end(led,inc,33),14,0x252e35);
       solid(new T.SphereGeometry(2,12,8),material(0xffecb5,1,true),end(led,inc,25));
     }
-    rod(end(led,inc,30),end(led,inc,74),21,0x963e39);
-    for(let j=33;j<=71;j+=7)ring(end(led,inc,j),inc,21,2.3,0xae5146);
+    rod(end(led,inc,30),end(led,inc,74),21,0xa33728);
+    for(let j=33;j<=71;j+=7)ring(end(led,inc,j),inc,21,2.3,0xe76042);
+    rod(end(led,inc,74),end(led,inc,76),18,0x343e4b);
+    if(hasAcl)for(const j of [5,9,27])ring(end(led,inc,j),inc,15,.85,0x758a9d);
     if(hasAcl)optic(led,inc,12);
     stand(end(led,inc,42));
   }
   function chip(roll,inc){
-    box(end(D,X,-5),7,49,57,0x30564d).rotation.x=roll;
-    box(D,2,17,28,0x94c4c0).rotation.x=roll;
+    box(end(D,X,-5),7,49,57,0x1c6758).rotation.x=roll;
+    box(end(D,X,-1.5),1.1,27,38,0xb0b9c1).rotation.x=roll;
+    box(end(D,X,-.8),1.1,22,33,0x26394e).rotation.x=roll;
+    box(D,2,17,28,0x81bfd7).rotation.x=roll;
+    for(const y of [-19,19])for(const z of [-23,23]){
+      const screw=V(0,y,z).applyAxisAngle(X,roll).add(D);
+      rod(end(screw,X,-2),screw,2,0xdaae60);
+    }
     stand(mode===0?end(D,X,-8):D);
     if(mode===0){
       const center=end(D,X,2.4);
@@ -135,8 +217,17 @@ window.makeBench = function makeBench(stage) {
     const back=end(sensor,out,-250.5),flange=end(sensor,out,-17.526);
     const front=end(back,out,-31.1);
     rod(front,back,17,0x303d42);optic(front,out,15);stand(front.clone().lerp(back,.5));
+    for(const offset of [5,8,25])ring(end(front,out,offset),out,17,.7,0x8193a7);
     rod(back,flange,10,0x516367,.32);
-    if(hasCamera){box(end(sensor,out,10),42,35,38,0x344248,out);optic(flange,out,12);stand(sensor)}
+    if(hasCamera){
+      box(end(sensor,out,10),42,35,38,0x34475d,out);
+      box(end(sensor,out,29),4,35.5,38.5,0x22354a,out);
+      box(end(sensor,out,-9),3,35.5,38.5,0x7890a5,out);
+      for(const offset of [3,9,15,21]){
+        box(end(end(sensor,out,offset),up,17.6),2,.6,25,0x1b2c3f,out);
+      }
+      optic(flange,out,12);stand(sensor);
+    }
   }
   function card(pos,axis,radius=12,oblique=null){
     box(pos,1,46,55,0xf8f8ea,axis);
@@ -193,7 +284,7 @@ window.makeBench = function makeBench(stage) {
     const breaks=[emitterAt,...[aclAt,l1At,waistAt,l2At].filter((distance,index)=>
       distance>stop&&[hasAcl,hasL1,hasL1,hasL2][index]),stop];
     table();head(at(aclAt),inc,hasAcl);
-    tag(hasAcl?'M450LP2 · 內置 ACL':'M450LP2 · 裸光源示意',end(at(aclAt),up,49));
+    tag(hasAcl?'M450LP2 · 內置 ACL':'M450LP2 · 裸光源示意',end(at(aclAt+42),up,44));
     path(at(emitterAt),at(stop),0,1.2);
     const fan=V(0,1,0).projectOnPlane(inc).normalize();
     const direct=!cfg.external&&cfg.assembly==='acl'?window.assemblyGuide.directCard(cfg):null;
@@ -283,9 +374,12 @@ window.makeBench = function makeBench(stage) {
         if(cfg.walkPhase!==undefined)tag('Z＝0 參考面 · '+cfg.walkPhase*90+'°',end(A,up,-35),true);
       }
     }
-    if(!hasDmd)target.copy(at(stop).lerp(at(emitterAt),.5));
+    if(!hasDmd){
+      target.copy(at(stop).lerp(at(emitterAt+45),.5));
+      target.y=82;
+    }
     else target.set(hasReceiver?60:hasProjection?210:105,100,hasReceiver?114:0);
-    span=hasReceiver?670:hasProjection?560:hasDmd?(cfg.external?500:415):330;
+    span=hasReceiver?670:hasProjection?560:hasDmd?(cfg.external?500:415):Math.max(215,emitterAt+104-stop);
   }
   function research(cfg){
     const layout=window.benchProjection.layouts.c6;
@@ -296,7 +390,7 @@ window.makeBench = function makeBench(stage) {
     const source=end(D,inc,146),stopX=263.08;
     const [first,second]=layout.groups;
     const entrance=end(object,out,191.549),exit=end(entrance,out,35.2),detector=end(exit,out,189.317);
-    box(V(269,-4,68),674,12,372,0x40535a);
+    table(269,68,674,372);
     // Neutral source symbol: the research prescription does not establish a measured LED head.
     ring(source,inc,12,2,0x96b79e);stand(source);tag('照明入口',end(source,up,28));
     path(source,D,0);
@@ -437,18 +531,31 @@ window.makeBench = function makeBench(stage) {
     if(mode===3 && !cfg.on){
       const offTip=end(D,off,125);
       path(D,offTip,0);tag('OFF · 偏離投影鏡',end(offTip,up,12));
-    }else{path(D,P,1);path(P,A,1);path(A,ttl,2);path(ttl,sensor,2);}
+    }else{
+      path(D,P,1);path(P,A,1);path(A,ttl,2);path(ttl,sensor,2);
+      if(mode===0){
+        // Illustrative cones for the on-axis object point, not a measured NA.
+        const cone=(p,q,r1,r2,index)=>rod(p,q,r1,rayColors[index],.15,r2,true);
+        cone(led,D,10,13,0);
+        cone(D,P,0,16,1);cone(P,A,16,0,1);
+        cone(A,ttl,0,12,2);cone(ttl,sensor,12,0,2);
+      }
+    }
     arc(D,X,inc,82,rayColors[0]);arc(A,V(-1,0,0),out,85,rayColors[2]);
-    tag('M450LP2 · ACL',end(led,up,48));tag('DMD',end(D,up,31));tag('100 mm 投影鏡',end(P,up,37));
+    tag('M450LP2 · ACL',end(end(led,inc,42),up,42));
+    tag('DMD',end(D,up,31));
+    tag('100 mm 投影鏡',end(P,up,37),false,false,53);
     tag('樣品 A',end(A,up,42));tag('TTL180-A',end(ttl,up,35));tag('相機 B',end(sensor,up,34));
     tag('出口至晶片 '+directDistance+' mm',D.clone().lerp(led,.52),true);tag('晶片至前主面 ≈200 mm',D.clone().lerp(P,.55),true);
     tag('後主面至靶 ≈200 mm',P.clone().lerp(A,.5),true);tag('靶至 TTL 前主面 ≈456.9 mm',A.clone().lerp(ttl,.47),true);
     tag('WD 基準至法蘭 ≈233 mm',ttl.clone().lerp(sensor,.62),true);
     if(mode===0){
-      tag('0° · 正對樣品',end(A,X,-53));tag('−30° · 斜收',end(A,out,88));
+      tableView=true;
+      tag('0° 正投影',end(A,X,-76),false,true);
+      tag('−30° 斜收',end(A,out,109),false,true);
       const bisector=X.clone().lerp(inc,.5).normalize();
       const incidence=(X.angleTo(inc)*180/Math.PI).toFixed(0);
-      tag(incidence+'° · 對晶片法線',end(D,bisector,86));
+      tag(incidence+'° 入射',end(D,bisector,86),false,true);
     }
     if(mode===3)tag('24° · 對晶片法線',end(D,inc,78));
     if(mode===5)tag('−30° · 對樣品法線',end(A,out,84));
@@ -467,8 +574,8 @@ window.makeBench = function makeBench(stage) {
     // The matched 100 mm designs share framing. Include a card beyond the image
     // when it is moved down the rail, without changing its DMD-referenced coordinate.
     const extent=Math.max(440,z+15,(layout.image||0)+15);
-    box(V(extent/2,2,0),extent+70,9,94,0x40535a);
-    for(let x=0;x<=extent;x+=50)line([V(x,7,31),V(x,7,x%100===0?46:39)],0x9db5b3);
+    box(V(extent/2,2,0),extent+70,9,94,0xaebfd1);
+    for(let x=0;x<=extent;x+=50)line([V(x,7,31),V(x,7,x%100===0?46:39)],0x64778f);
     for(const x of [0,200,400,600,760])if(x<=extent)tag(x+' mm',V(x,5,46),true);
     chip(roll,inc);
     box(V(1.5,D.y,0),.7,14,2,0xd5f4ff);
@@ -525,7 +632,7 @@ window.makeBench = function makeBench(stage) {
         points.push(V(x,D.y+y,0));
         if(x===endpoint)break;
       }
-      line(points,source===0?rayColors[1]:0xe4b7fa,.9);
+      line(points,source===0?rayColors[1]:0x9c47c3,.9);
       if(blocked&&endpoint===layout.orders&&source===sources[0]){
         solid(new T.SphereGeometry(1.2,10,8),material(0xff9561,1,true),points[points.length-1]);
       }
@@ -606,7 +713,7 @@ window.makeBench = function makeBench(stage) {
     tags.replaceChildren();anchors=[];routes=[];group=new T.Group();scene.add(group);
   }
   function configure(index,cfg,reset=true){
-    clear();mode=index;age=0;
+    clear();mode=index;age=0;tableView=false;
     if(cfg.walkAxes)walkReferences();
     else if(cfg.walkCard)walkAclCard(cfg.walkCard);
     else if(index===2)assembly(cfg);
@@ -618,47 +725,147 @@ window.makeBench = function makeBench(stage) {
         source:'照明入口',chip:'DMD',first:'C6 第一組',stop:'中央光闌',second:'C6 第二組',object:'樣品 A',k3:'K3_N2',sensor:'感測面'};
       for(const mark of anchors)if(mark.el.textContent.startsWith(names[cfg.assembly]))mark.el.classList.add('current');
     }
+    transition=null;
     if(reset)preset('iso');else draw();
   }
   function preset(type){
-    zoom=1;view=type;
-    if(type==='chip'||type==='orders'){yaw=Math.PI/2;pitch=0}
-    else if(type==='top'){yaw=0;pitch=1.568}
-    else if(type==='iso'&&mode===4){yaw=.48;pitch=.38}
-    else if(type==='side'){yaw=0;pitch=.018}
-    else{yaw=(mode===1||mode===6)?-.30:-.18;pitch=(mode===1||mode===6)?.35:.78}
-    draw();
+    const previous=view;
+    view=type;
+    const closeUp=type==='chip'||type==='orders';
+    const angles={
+      top:[0,1.568],side:[0,.018],chip:[Math.PI/2,0],orders:[Math.PI/2,0],
+      iso:tableView?[.20,.82]:mode===4?[.48,.38]:mode===1||mode===6?[-.30,.35]:[-.26,.53]
+    };
+    const [toYaw,toPitch]=angles[type]||angles.iso;
+    const delta=Math.atan2(Math.sin(toYaw-yaw),Math.cos(toYaw-yaw));
+    if(reducedMotion.matches||closeUp||previous==='chip'||previous==='orders'||!visible||
+       (Math.abs(delta)+Math.abs(pitch-toPitch)<.001&&zoom===1)){
+      transition=null;
+      yaw=toYaw;pitch=toPitch;zoom=1;
+      draw();
+      return;
+    }
+    transition={start:performance.now(),yaw,pitch,zoom,delta,toPitch};
+    requestDraw();
+  }
+  function placeLabels(width,height){
+    const boxes=[];
+    const margin=7;
+    const bottom=height-48;
+    const compact=tableView&&view==='iso'&&width<620;
+    // Measure visible labels together before setting positions to avoid forced layouts.
+    for(const mark of anchors){
+      const p=mark.pos.clone().project(camera);
+      mark.x=(p.x+1)*width/2;
+      mark.y=(1-p.y)*height/2;
+      const enabled=mark.dim?showDims:showLabels;
+      const hideAngle=mark.angle&&view!=='top'&&!showDims;
+      mark.el.hidden=!enabled||hideAngle||Math.abs(p.x)>1||Math.abs(p.y)>1||Math.abs(p.z)>1;
+      mark.leader.hidden=true;
+    }
+    const list=anchors.filter(mark=>!mark.el.hidden);
+    for(const mark of list){
+      mark.width=mark.el.offsetWidth;
+      mark.height=mark.el.offsetHeight;
+    }
+    for(const mark of list){
+      const w=mark.width,h=mark.height;
+      const shift=view==='iso'&&tableView?(compact?mark.shift*.33:mark.shift):0;
+      const x=Math.max(w/2+margin,Math.min(width-w/2-margin,mark.x+shift));
+      const offset=mark.dim?5:view==='top'?23:8;
+      let above=mark.y-offset;
+      const below=mark.y+offset+h;
+      if(compact&&!mark.dim&&!mark.angle){
+        // Two staggered rows keep the labels above the narrow illumination arm.
+        const [led,dmd,lens,sample,receiver]=anchors;
+        if(mark===led||mark===sample)above=led.y-h-12;
+        if(mark===dmd||mark===lens)above=led.y-6;
+        if(mark===receiver)above=mark.y+h+41;
+      }
+      const candidates=[above,above-h-5,below];
+      for(let j=1;j<=list.length;j++)candidates.push(above-(j+1)*(h+5),below+j*(h+5));
+      const y=candidates.find(y=>y-h>=margin&&y<=bottom&&!boxes.some(b=>
+        Math.abs(b.x-x)<(b.width+w)/2+5&&y>b.top-5&&y-h<b.bottom+5));
+      if(y===undefined){mark.el.hidden=true;continue}
+      boxes.push({x,width:w,top:y-h,bottom:y});
+      mark.el.style.left=Math.round(x)+'px';mark.el.style.top=Math.round(y)+'px';
+      const dx=x-mark.x,dy=(y<mark.y?y:y-h)-mark.y;
+      const length=Math.hypot(dx,dy);
+      if(length>10){
+        const line=mark.leader;
+        line.style.left=mark.x+'px';line.style.top=mark.y+'px';
+        line.style.width=length+'px';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+        line.hidden=false;
+      }
+    }
   }
   function draw(){
     const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h||!group)return;
     if(renderer.domElement.width!==Math.floor(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(h*renderer.getPixelRatio())) renderer.setSize(w,h,false);
-    const faceView=mode===0&&view==='chip',center=faceView?D:target;
+    const faceView=mode===0&&view==='chip';
+    const center=faceView?D:tableView?V(62,83,151):target;
     for(const route of routes)route.beam.visible=!faceView;
     traceLight();
     const aspect=w/h;
-    const half=view==='orders'?138/zoom*Math.max(1,1/aspect):
-      (faceView?105:span)/(2*zoom)*Math.max(.66,1.35/aspect);
+    let half=span/(2*zoom)*Math.max(.72,1.22/aspect);
+    if(view==='orders')half=145/zoom*Math.max(1,1/aspect);
+    else if(faceView)half=57/zoom*Math.max(1,1/aspect);
+    else if(tableView){
+      const elevation=Math.max(0,Math.sin(pitch));
+      half=Math.max(185+117*elevation*elevation,424/aspect)/zoom;
+    }
+    else if(mode===0||mode===2)half=Math.max(121/zoom,half);
     camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;
     // The axial close-up clips the intervening optics so the chip face stays visible.
     camera.near=faceView?1387:1;camera.far=faceView?1420:5000;
     camera.position.set(center.x+1400*Math.sin(yaw)*Math.cos(pitch),center.y+1400*Math.sin(pitch),center.z+1400*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(center);camera.updateProjectionMatrix();camera.updateMatrixWorld();
     renderer.render(scene,camera);
-    const boxes=[];
-    for(const a of anchors){
-      a.el.hidden=a.dim?!showDims:!showLabels;if(a.el.hidden)continue;
-      const p=a.pos.clone().project(camera);let x=(p.x+1)*w/2,y=(1-p.y)*h/2;
-      if(x<0||x>w||y<0||y>h||Math.abs(p.z)>1){a.el.hidden=true;continue}
-      const bw=a.el.offsetWidth,bh=a.el.offsetHeight;x=Math.max(bw/2+2,Math.min(w-bw/2-2,x));y=Math.max(bh+2,y);
-      for(let j=0;j<4&&boxes.some(b=>Math.abs(b.x-x)<(b.w+bw)/2+2&&Math.abs(b.y-y)<bh+2);j++)y+=y<h*.7?bh+2:-bh-2;
-      boxes.push({x,y,w:bw});a.el.style.left=x+'px';a.el.style.top=y+'px';
-    }
+    placeLabels(w,h);
+    scheduleFrame();
   }
-  function scale(f){zoom=Math.max(.48,Math.min(3.5,zoom*f));draw()}
-  function rotate(dx,dy){if(view==='chip')view='custom';yaw-=dx*.009;pitch=Math.max(-.15,Math.min(1.568,pitch+dy*.008));draw();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed','false'))}
-  stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)});
-  stage.addEventListener('pointermove',e=>{if(drag){rotate(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY]}});
-  stage.addEventListener('lostpointercapture',()=>{drag=null});
-  stage.addEventListener('wheel',e=>{e.preventDefault();scale(e.deltaY<0?1.09:1/1.09)},{passive:false});
+  function scale(f){
+    transition=null;
+    zoom=Math.max(.48,Math.min(3.5,zoom*f));
+    requestDraw();
+  }
+  function rotate(dx,dy){
+    if(view==='orders')return;
+    transition=null;
+    if(view!=='custom'){
+      view='custom';
+      document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    }
+    yaw-=dx*.008;
+    pitch=Math.max(-.15,Math.min(1.568,pitch+dy*.007));
+    requestDraw();
+  }
+  const pointers=new Map();
+  function separation(){
+    const [a,b]=pointers.values();
+    return Math.hypot(a.x-b.x,a.y-b.y);
+  }
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button')||e.button!==0||pointers.size>=2)return;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove',e=>{
+    const point=pointers.get(e.pointerId);
+    if(!point)return;
+    const before=pointers.size===2?separation():0;
+    const dx=e.clientX-point.x,dy=e.clientY-point.y;
+    point.x=e.clientX;point.y=e.clientY;
+    if(pointers.size===1)rotate(dx,dy);
+    else if(before>3)scale(separation()/before);
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    stage.addEventListener(type,e=>pointers.delete(e.pointerId));
+  }
+  stage.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?stage.clientHeight:1);
+    scale(Math.exp(-Math.max(-140,Math.min(140,pixels))*.0015));
+  },{passive:false});
   stage.addEventListener('keydown',e=>{if(e.target!==stage)return;const k=e.key;
     if(k.startsWith('Arrow')||['+','=','-'].includes(k)){e.preventDefault();if(k==='ArrowLeft')rotate(-9,0);if(k==='ArrowRight')rotate(9,0);if(k==='ArrowUp')rotate(0,8);if(k==='ArrowDown')rotate(0,-8);if(k==='+'||k==='=')scale(1.15);if(k==='-')scale(1/1.15)}});
   function traceLight(){
@@ -669,12 +876,36 @@ window.makeBench = function makeBench(stage) {
       if(r.dot.visible)r.dot.position.lerpVectors(r.p,r.q,(distance-r.start)/(r.finish-r.start));
     }
   }
-  let last=0;function frame(t){
-    raf=requestAnimationFrame(frame);if(!visible||document.hidden){last=t;return}const dt=Math.min(.06,(t-last)/1000);last=t;
-    if(moving&&group){age+=dt;traceLight();renderer.render(scene,camera)}
+  let last=0;
+  function scheduleFrame(){
+    const running=moving&&routes.length&&view!=='chip';
+    if(!raf&&visible&&!document.hidden&&(needsDraw||transition||running))raf=requestAnimationFrame(frame);
   }
-  new ResizeObserver(draw).observe(stage);
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting}).observe(stage);
-  raf=requestAnimationFrame(frame);
+  function requestDraw(){needsDraw=true;scheduleFrame()}
+  function frame(t){
+    raf=0;
+    if(!visible||document.hidden||!group)return;
+    if(moving)age+=Math.min(.06,(t-last)/1000);
+    last=t;
+    if(transition){
+      const motion=transition;
+      const amount=Math.min(1,Math.max(0,(t-motion.start)/330));
+      const ease=amount*amount*(3-2*amount);
+      yaw=motion.yaw+motion.delta*ease;
+      pitch=motion.pitch+(motion.toPitch-motion.pitch)*ease;
+      zoom=motion.zoom+(1-motion.zoom)*ease;
+      if(amount===1)transition=null;
+      needsDraw=true;
+    }
+    if(needsDraw){
+      needsDraw=false;draw();
+    }else{
+      traceLight();renderer.render(scene,camera);
+    }
+    scheduleFrame();
+  }
+  new ResizeObserver(requestDraw).observe(stage);
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;scheduleFrame()}).observe(stage);
+  document.addEventListener('visibilitychange',scheduleFrame);
   return {configure,preset,scale,setMoving(v){moving=v;draw()},layers(l,d){showLabels=l;showDims=d;draw()}};
 };

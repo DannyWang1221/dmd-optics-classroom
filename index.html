@@ -1,10 +1,49 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DMD 光路組裝教室</title><link rel="stylesheet" href="classroom.css"></head>
 <body>
-<header><div class="brand"><span class="mark" aria-hidden="true">◈</span> 光學實驗室 <i>/</i> <span>組裝教室</span></div><span style="display:flex;gap:18px"><a href="首拍架設手冊.html">首拍架設手冊</a><a href="bench-walkthrough.html">架設步驟</a></span></header>
-<main><div class="mast"><div><h1>DMD 光路組裝教室</h1><p>加裝一件器材，跟著光走到下一個觀察面。</p></div><nav class="mast-links" aria-label="架設教學與觀察工具"><span id="walk-entry"><a class="photo" href="#walk-1">開始七步 3D 架設導覽 →</a></span><a class="photo" href="#horizontal-layout">水平擺位俯視圖</a><a class="photo" lang="en" href="bench-walkthrough.html#english">English walkthrough</a><a class="photo" href="#direct-card">直照白卡站位</a><a class="photo" href="#projection-lab">比較投影光路與光闌</a><a class="photo" href="#inspection">查白卡與光斑</a></nav></div>
-<div class="course-bar"><label for="lesson-menu">課程</label><select id="lesson-menu"></select><div id="route-picker" role="group" aria-label="組裝路線"><button data-route="bench">先架台｜中央 4×4 首拍</button><button data-route="research">研究配置｜C6＋K3_N2</button></div></div>
-<p id="route-description"></p>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#walk-1"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#225fe7"/><path d="M7 19.8h8l5-10 8.5 19h-18l3.5-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="m18 19.8 14-5M18 20h15m-15 .2 14 5" stroke="#a6ebff" stroke-width="1.8" stroke-linecap="round"/></svg><h1>DMD 光路教室</h1></a>
+    <nav class="primary" aria-label="教室模式">
+      <a data-mode="walk" id="walk-entry" href="#walk-1"><svg class="ico i-guide" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h12M8 12h12M8 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>架設導覽</a>
+      <a data-mode="assembly" href="#bench-assembly"><svg class="ico i-cube" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>自由組裝</a>
+      <details class="dropdown" data-mode="lessons">
+        <summary><svg class="ico i-layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>光學課程<svg class="ico i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav id="chapters" aria-label="八堂光學課"></nav>
+      </details>
+      <details class="dropdown" data-mode="tools">
+        <summary><svg class="ico i-tool" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h5m4 0h9M3 18h10m4 0h4"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="18" r="2.5"/></svg>實驗工具<svg class="ico i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav aria-label="量測與比較">
+          <a href="#horizontal-layout">水平擺位與定位紙</a>
+          <a href="#direct-card">白卡量測與四角覆蓋</a>
+          <a href="#card-photo">照片量測</a>
+          <a href="#dmd-diffraction">繞射與入射角</a>
+          <a href="#projection-lab">投影鏡與光闌</a>
+          <a href="#inspection">逐站看光斑</a>
+        </nav>
+      </details>
+    </nav>
+    <nav class="resources" aria-label="參考資料">
+      <a href="首拍架設手冊.html" aria-label="架設手冊"><svg class="ico i-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg><span>架設手冊</span></a>
+      <a href="bench-walkthrough.html#english" lang="en" aria-label="English walkthrough">EN</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="stepper" id="guide-progress" aria-label="架設步驟" hidden>
+  <a href="#walk-1"><span>1</span>光路基準</a>
+  <a href="#walk-2"><span>2</span>LED 準直</a>
+  <a href="#walk-3"><span>3</span>白卡覆蓋</a>
+  <a href="#walk-4"><span>4</span>DMD 入射</a>
+  <a href="#walk-5"><span>5</span>投影對焦</a>
+  <a href="#walk-6"><span>6</span>相機斜收</a>
+  <a href="#walk-7"><span>7</span>四相校正</a>
+</nav>
+<div class="course-bar">
+  <label for="lesson-menu" class="sr-only">課程</label><select id="lesson-menu" aria-label="切換課程"></select>
+  <div id="route-picker" role="group" aria-label="組裝路線"><button data-route="bench">中央 4×4 首拍</button><button data-route="research">研究配置</button></div>
+  <p id="route-description"></p>
+</div>
 <section id="horizontal-layout" aria-labelledby="horizontal-title" tabindex="-1" hidden>
   <div class="layout-head">
     <h2 id="horizontal-title">水平擺位｜桌面俯視</h2>
@@ -78,17 +117,29 @@
     <li><strong>留住 110 mm 的卡心，再原地轉 24°。</strong> 先留空 DMD。以卡心桌面記號為轉動中心，轉到卡面垂直藍線。若底座的轉軸偏離卡心，轉完微移底座，把卡心記號推回 110 mm 十字。用這站查預定晶片面四角，再撤卡換 DMD。</li>
   </ol>
 </section>
-<div class="workspace" id="projection-lab"><section class="viewer" id="illumination-lab" aria-label="立體光學台"><div id="assembly-controls" class="bar" aria-label="逐件組裝"><label>組裝進度 <select id="assembly-step"></select></label><button id="assembly-prev" hidden>上一件</button><button id="assembly-next" hidden>加裝下一件</button><button id="assembly-start">從光源開始</button><button id="assembly-overview" hidden>看完整光路</button><output id="assembly-stage" class="sr-only" aria-live="polite"></output></div>
-<div class="viewhead"><b id="sceneTitle">光學台全景</b><div id="views" aria-label="視角"><button data-view="iso">立體</button><button data-view="top">俯視</button><button data-view="side">側視</button><button data-view="chip">晶片正面</button><button data-view="orders" hidden>繞射級次</button></div></div>
-<div id="stage" tabindex="0" aria-label="立體模型，拖曳旋轉，滾輪縮放，方向鍵旋轉，加減鍵縮放"><div id="tags"></div><div id="error" hidden>此瀏覽器無法啟用 3D。可在 Edge 或 Chrome 開啟硬體加速，或先看<a href="#horizontal-layout">水平擺位俯視圖</a>。</div><div id="compass">Y ↑</div><div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="縮小">−</button><button id="reset" aria-label="重設視角">⟲</button></div></div>
-<div class="bar"><button id="motion">暫停光線</button><label><input type="checkbox" id="labels" checked> 元件標籤</label><label><input type="checkbox" id="dims"> 量尺</label><small>拖曳旋轉 · 滾輪縮放</small></div>
+<div class="workspace" id="projection-lab"><section class="viewer" id="illumination-lab" aria-label="立體光學台"><div id="assembly-controls" class="bar" aria-label="逐件組裝"><label>目前元件 <select id="assembly-step"></select></label><button id="assembly-prev" hidden>上一件</button><button id="assembly-next" hidden>加裝下一件</button><button id="assembly-start">從光源開始</button><button id="assembly-overview" hidden>看完整光路</button><output id="assembly-stage" class="sr-only" aria-live="polite"></output></div>
+<div class="viewhead">
+  <b><svg class="ico i-cube" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><span id="sceneTitle">光學台全景</span></b>
+  <div id="views" role="group" aria-label="視角">
+    <button data-view="iso">立體</button><button data-view="top">俯視</button><button data-view="side">側視</button><button data-view="chip">晶片正面</button><button data-view="orders" hidden>繞射級次</button>
+  </div>
+  <button id="expand-model" title="放大檢視" aria-label="放大檢視" aria-pressed="false"><svg class="ico i-expand" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div id="stage" tabindex="0" aria-label="立體模型，拖曳旋轉，滾輪縮放，方向鍵旋轉，加減鍵縮放"><div id="tags"></div><div id="error" hidden>此瀏覽器無法啟用 3D。可在 Edge 或 Chrome 開啟硬體加速，或先看<a href="#horizontal-layout">水平擺位俯視圖</a>。</div><div id="compass">Y ↑</div><button id="axis-preview" aria-pressed="false" hidden><svg class="ico i-target" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>只看基準線</span></button><div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="縮小">−</button><button id="reset" aria-label="重設視角"><svg class="ico i-reset" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg></button></div></div>
+<div class="model-bar">
+  <button id="motion">暫停光線</button>
+  <label><input type="checkbox" id="labels" checked>標籤</label>
+  <label><input type="checkbox" id="dims">量尺</label>
+  <span class="drag-note"><svg class="ico i-mouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>拖曳旋轉 · 滾輪縮放</span>
+</div>
 <div class="instruments" id="instruments"></div><div id="hint"></div>
-<p class="diffraction-view-link" id="diffraction-view-link" hidden><a href="#dmd-diffraction">圖解：一片微鏡、整片 DMD、雷射與 LED 的級斑 →</a></p>
+<div id="measure-links" hidden><a href="#manual-spot">三站手量</a><a href="#card-coverage">四角覆蓋</a><a href="#card-photo">照片量測</a></div>
+<p class="diffraction-view-link" id="diffraction-view-link" hidden><a href="#dmd-diffraction">比較入射角與繞射級次 →</a></p>
 <div id="manual-spot-home" hidden>
   <section id="manual-spot" aria-labelledby="manual-spot-title">
     <h3 id="manual-spot-title">先用白卡和尺量三站</h3>
     <p id="manual-spot-plane"></p>
-    <p>固定 LED、電流和 ACL。用同一張正對光束的卡，把卡心十字沿照明線滑動。用同樣看得清楚的亮斑邊緣，量左到右的全寬 W、下到上的全高 H。光斑近似對稱時，用兩方向邊緣的中點估斑心，再量它離十字多遠。右、上填正值，左、下填負值。</p>
+    <p>固定光源和 ACL，白卡正對光束。沿同一圈亮邊量左右全寬 W、上下全高 H。斑形對稱時，以兩邊中點估斑心。相對卡心，右、上填正值，左、下填負值。</p>
     <div class="manual-table-wrap">
       <table class="manual-table">
         <caption>白卡手量值（mm）</caption>
@@ -169,8 +220,8 @@
 </div>
 <section id="direct-card-guide" hidden aria-labelledby="direct-card-title">
   <h3 id="direct-card-title">第一階段｜固定光源，移白卡量照明</h3>
-  <p>先讓 DMD 的位置空出來。固定同高的 LED、ACL 與電流。把白卡插在鐵塊底座上，卡面直立、十字卡心設在晶片中心高度。沿桌上的照明軸標線推移，從黑筒出光端量 30、70、110 mm，前三站卡面正對光束。第四站在 110 mm 保持卡心和高度，轉底座 24° 讓卡面與晶片面平行。圓束的斜照足跡會在水平方向拉寬約 9.5%。</p>
-  <details open><summary>眼前只有一團藍光，怎麼量？</summary>
+  <p>先移開 DMD，固定光源。沿軸量 30、70、110 mm，白卡直立、正對光束。最後在 110 mm 固定卡心，轉 24° 到晶片面。</p>
+  <details><summary>怎麼量 W50 和 W10？</summary>
     <ol>
       <li>藍是光的顏色。同一個藍斑可以中央亮、外圍漸暗，也可能有平頂、偏心或截邊。用眼睛先找中心和陰影，定量時看照片的像素讀值。</li>
       <li>在霧面卡上標橫、直兩軸，把毫米尺放在同一面、光斑外。從側面看卡的反射。用相機固定曝光、增益，拍未飽和的線性灰階原始影像；彩色相機可取同一未飽和的線性通道。關掉 LED，在相同設定與環境光下再拍一張背景。轉卡後要重新核卡面比例，讓相機正對卡，或用四個同面標記校正透視。</li>
@@ -244,14 +295,15 @@
 </section>
 <div class="legend"><span><i class="green"></i>照明</span><span><i class="blue"></i>投影</span><span><i class="gold"></i>收像</span><small>光路亮點依序標出傳播方向，距離為名目值，鏡座及微小結構示意放大。</small></div></section>
 <aside><div class="lessonhead"><small id="count"></small><div id="dots"></div></div><h2 id="heading"></h2><p class="intro" id="intro"></p><figure id="assembly-observe" hidden><figcaption><span id="assembly-plane"></span><small>分布示意</small></figcaption><canvas id="assembly-image" title="示意圖，光斑與亮度待實測" width="440" height="156" role="img"></canvas><p id="assembly-effect"></p></figure><article id="instructions"></article><div class="paging"><button id="prev">← 上一課</button><button id="next">下一課 →</button></div></aside></div>
+<div id="measurements" aria-label="白卡量測"></div>
 <section id="dmd-diffraction" class="inspection" aria-labelledby="diffraction-title">
   <div class="layout-head">
-    <h2 id="diffraction-title">DMD 繞射｜這些亮點在哪裡？</h2>
+    <h2 id="diffraction-title">DMD 入射角與繞射</h2>
     <a class="photo" href="#dmd-orders">回 3D 看單色理想級斑 →</a>
   </div>
   <section id="dmd-angle-comparison" aria-labelledby="angle-comparison-title">
-    <div class="layout-head"><h3 id="angle-comparison-title">改 LED 入射角，原位的鏡頭接得到嗎？</h3><a class="photo" href="#dmd-angle-3d">到 3D 俯視光路 →</a></div>
-    <p><strong>24° 是你現在的首拍擺法。</strong> 切 12° 或 47.9° 是在模型裡移 LED 的方向，DMD 的 45° 面內轉角、微鏡的 +12° 和原鏡孔都保持固定。</p>
+    <div class="layout-head"><h3 id="angle-comparison-title">改變入射角，鏡頭還收得到光嗎？</h3><a class="photo" href="#dmd-angle-3d">到 3D 俯視光路 →</a></div>
+    <p><strong>首拍先用 24°。</strong> 只移動 LED，比較各角度的出光落點。投影鏡固定在晶片正前方。</p>
     <div class="inspection-controls">
       <div id="incidence-options" role="group" aria-label="LED 入射角"><button type="button" data-incidence="24">24°｜首拍</button><button type="button" data-incidence="12">12°｜比較</button><button type="button" data-incidence="47.9">47.9°｜理想峰</button></div>
       <label>原位開口
@@ -263,7 +315,7 @@
       <figcaption>白卡暫放在原鏡入口平面，距 DMD 200 mm。藍點是 ON 包絡中心，金圈是最靠近包絡中心的名目級次。鏡孔標在 0° 軸上。</figcaption>
     </figure>
     <p id="incidence-result" role="status" aria-live="polite"></p>
-    <p>圖只判定兩個中心是否落進所選開口。中心落在外側時，原鏡仍可能收到其他級次或 LED 展寬的光。實際收光要比同一開口的全 ON／OFF 和像面條紋。</p>
+    <p>這裡只算中心落點。LED 光斑會展寬，實際收光請比較全 ON／OFF，再看靶上條紋。</p>
     <details>
       <summary>角度為什麼不同？偏了可以移鏡嗎？</summary>
       <p><strong>微鏡傾 12° 是固定的。</strong> 從同一條晶片法線看，入射角 α 量到 LED 所在的方向，綠色箭頭朝 DMD。出射角 β 量到藍光往外走的方向。在全 ON 的幾何近似下 β＝2×12°−α，24° 入射讓主光沿 0° 出去。角度改掉，可以把鏡頭移到新主光軸並轉向，再對樣品重新找像面。投影相對樣品的方向也會跟著改。</p>
@@ -366,27 +418,27 @@
 </section>
 <template id="walk-template">
   <aside id="walk-panel" aria-label="七步架設導覽">
-    <div class="walk-nav"><span id="walk-count" role="status"></span><a href="#bench-assembly">離開導覽</a></div>
+    <div class="walk-nav"><span id="walk-count" role="status"></span><span id="walk-phase"></span></div>
     <h2 id="walk-title"></h2>
     <p id="walk-action"></p>
-    <section class="walk-measure"><h3>尺放在哪裡</h3><p id="walk-measure"></p></section>
+    <section class="walk-measure"><h3><svg class="ico i-ruler" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 14-14 6 6L8 22zM6 12l3 3m1-7 2 2m2-6 3 3"/></svg><span id="measure-label">量測基準</span></h3><p id="walk-measure"></p></section>
     <div id="walk-options"></div>
-    <figure id="walk-observation"><figcaption id="walk-plane"></figcaption>
+    <figure id="walk-observation"><figcaption><svg class="ico i-eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/></svg><span id="walk-plane"></span></figcaption>
       <canvas id="walk-image" width="480" height="192" role="img"></canvas>
       <div id="walk-cards" hidden></div>
     </figure>
-    <p id="walk-reading" aria-live="polite"></p><p id="walk-fix"></p>
-    <div id="walk-manual-spot" hidden></div>
+    <p id="walk-reading" aria-live="polite"></p>
+    <details id="walk-trouble"><summary>調整提示</summary><p id="walk-fix"></p></details>
+    <details id="walk-form"><summary>填入三站實測值</summary><div id="walk-manual-spot" hidden></div></details>
     <div id="walk-coverage" hidden></div>
     <div class="walk-links">
-      <a href="#horizontal-layout" id="walk-layout" hidden>打開水平擺位俯視圖</a>
-      <a href="#card-photo" id="walk-real" hidden>開啟四站白卡實測 →</a>
-      <a href="#dmd-diffraction" id="walk-diffraction" hidden>看繞射級斑與 A1 圖解 →</a>
+      <a href="#horizontal-layout" id="walk-layout" hidden>俯視定位圖與 A4 定位紙 ↗</a>
+      <a href="#card-photo" id="walk-real" hidden>用照片量 W50、W10 ↗</a>
+      <a href="#dmd-diffraction" id="walk-diffraction" hidden>比較入射角與繞射級次 ↗</a>
     </div>
     <div class="walk-paging"><button type="button" id="walk-prev">← 上一步</button><button type="button" id="walk-next">下一步 →</button></div>
   </aside>
 </template>
-<section class="syllabus"><h2>組裝課程</h2><nav id="chapters" aria-label="課程步驟"></nav></section>
-
-<details><summary>量尺基準與圖例限制</summary><p>DMD 晶片面直立，在自身平面內轉約 45°，讓指定入射對角水平。LED 軸與桌面平行，俯視與晶片法線夾 24°。樣品的投影軸與相機接收軸另相對樣品法線取 0° 與 −30°。投影兩段的 200 mm、接收物距 456.9 mm 都以主面為基準。233.0 mm 量的是 TTL 後側 WD 基準端面到相機法蘭。主面、窗片與鏡框的機械偏移須查實物。直照模型採黑筒出口至晶片 110 mm。實台可在 100–150 mm 內試擺，並檢查 LED 外殼不碰投影鏡座、不擋 ON 光。光束準直程度和斑寬應用三站白卡量；實際有效區域與高度要以台架標定驗證。</p><p><a href="THREE-LICENSE.txt">Three.js 授權</a></p></details></main>
+<details class="references"><summary>量尺基準與參考資料</summary>
+<p>DMD 晶片面直立，在自身平面內轉約 45°，讓指定入射對角水平。LED 軸與桌面平行，俯視與晶片法線夾 24°。樣品的投影軸與相機接收軸另相對樣品法線取 0° 與 −30°。投影兩段的 200 mm、接收物距 456.9 mm 都以主面為基準。233.0 mm 量的是 TTL 後側 WD 基準端面到相機法蘭。主面、窗片與鏡框的機械偏移須查實物。直照模型採黑筒出口至晶片 110 mm。實台可在 100–150 mm 內試擺，並檢查 LED 外殼不碰投影鏡座、不擋 ON 光。光束準直程度和斑寬應用三站白卡量；實際有效區域與高度要以台架標定驗證。</p><p><a href="THREE-LICENSE.txt">Three.js 授權</a></p></details></main>
 <script src="three.min.js"></script><script src="lessons.js"></script><script src="assembly.js"></script><script src="assembly-view.js"></script><script src="white-card.js"></script><script src="card-photo-format.js"></script><script src="card-photo-measure.js"></script><script src="card-photo.js"></script><script src="projection.js"></script><script src="dmd-diffraction.js"></script><script src="dmd-angle-lab.js"></script><script src="bench.js"></script><script src="inspection.js"></script><script src="manual-spot.js"></script><script src="card-coverage.js"></script><script src="walk-lab.js"></script><script src="classroom.js"></script></body></html>
